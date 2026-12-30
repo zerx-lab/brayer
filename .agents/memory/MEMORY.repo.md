@@ -8,6 +8,7 @@
 ## decision
 
 - `base-over-kit` — 自有组件走无样式的 brayer-base,直接基于 stencil-ui 写,不包装也不改造 stencil-kit
+- `drop-bad-topic` — 未合并的上游 PR 作为 Brayer 增强保留,每个主题都必须能单独去掉;出问题用 off + sync --pinned
 - `fork-branch-rules` — fork(zerx-lab/tern)的分支规则:main 镜像上游,一个主题分支对应一个 PR,next 只用于合成
 - `framework-upgrade-flow` — 框架升级走 sync/<日期> 分支:试合成、测试、手动强推 next、打 tag、改 Cargo.toml 的 rev
 - `one-line-dependency` — 用户只写一行带版本 tag 的 git 依赖,用 bun run release 发版;第三方 crate 的修复在 fork 里用 path 依赖

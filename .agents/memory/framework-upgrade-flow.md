@@ -13,7 +13,7 @@ anchors:
 本仓库在 `main` 上开发,始终能编译,框架固定在一个已验证的版本;`release` 指向最新发布的版本,只由 `tools/release.ts` 移动;`feat/*`、`fix/*` 是短期分支,合并后删除;`sync/<日期>` 专用于升级框架,一次升级一个分支。
 
 升级步骤:
-1. `bun tools/sync.ts` 试合成(只报告)。
+1. `bun run sync` 试合成(只报告)。先处理报告里的 `decide` 和 `left`,见 `drop-bad-topic`。
 2. 合成结果测试通过后,手动强推到 fork 的 `next`,并打 tag `brayer-<日期>`。
 3. 把 `Cargo.toml` 里所有框架依赖的 `rev` 一起改成该 tag 的提交。同一天打第二个 tag 时加后缀:`brayer-<日期>-2`。
 4. 在 `website/` 跑 `bun run rules`:列出 tern 的 AI 规则自上次核对后的改动。与应用开发有关的改到中英文 `ai.md`,再跑 `bun run rules --reviewed`;不处理则官网构建失败。tern 的 skill 有过时说法(如 `:disabled` 不支持、`Dialog::alert()`),以 `cargo test -p brayer` 的结果为准,不照抄。

@@ -9,7 +9,7 @@ import { changedRules } from "./src/lib/framework";
 
 // Where the site is served from, path included: canonical links, the sitemap
 // and every internal link follow it.
-const url = new URL(process.env.SITE_URL ?? "https://brayer.pages.dev/");
+const url = new URL(process.env.SITE_URL ?? "https://brayer.zerx.dev/");
 
 const pagesDir = fileURLToPath(new URL("../examples/gallery/src/pages/", import.meta.url));
 const galleryPages = readdirSync(pagesDir).map(file => join(pagesDir, file));

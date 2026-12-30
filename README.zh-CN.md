@@ -11,7 +11,7 @@
 
 用 DOM 和 CSS 写界面，由 GPU 直接渲染，不内嵌浏览器。
 
-[官网与文档](https://brayer.pages.dev/zh/) · [English](README.md)
+[官网与文档](https://brayer.zerx.dev/zh/) · [English](README.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f62f0)](LICENSE)
 [![Rust: nightly](https://img.shields.io/badge/rust-nightly-2f62f0)](rust-toolchain.toml)
@@ -37,9 +37,9 @@ brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.1" }
 
 再把这个版本的 [`rust-toolchain.toml`](https://github.com/zerx-lab/brayer/blob/release/rust-toolchain.toml) 和 [`.cargo/config.toml`](https://github.com/zerx-lab/brayer/blob/release/.cargo/config.toml) 复制到项目里的相同位置，所需的 nightly 会自动安装。更新时改 `tag`，各版本的改动见 [Releases](https://github.com/zerx-lab/brayer/releases)。
 
-第一个窗口的完整代码见[文档](https://brayer.pages.dev/zh/docs/)。
+第一个窗口的完整代码见[文档](https://brayer.zerx.dev/zh/docs/)。
 
-用 AI 写代码时，先安装 Brayer skill，里面有开发规则、文档和组件代码，[随版本更新](https://brayer.pages.dev/zh/docs/ai/)：
+用 AI 写代码时，先安装 Brayer skill，里面有开发规则、文档和组件代码，[随版本更新](https://brayer.zerx.dev/zh/docs/ai/)：
 
 ```sh
 npx skills add zerx-lab/brayer --skill brayer

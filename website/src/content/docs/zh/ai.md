@@ -38,9 +38,9 @@ npx skills add zerx-lab/brayer@v0.2.0 --skill brayer
 
 | 地址 | 内容 |
 | --- | --- |
-| [`/zh/llms.txt`](https://brayer.pages.dev/zh/llms.txt) | 全部文档和组件的目录 |
-| [`/zh/llms-full.txt`](https://brayer.pages.dev/zh/llms-full.txt) | 全部内容合成的一个文件 |
-| [`/css.md`](https://brayer.pages.dev/css.md) | 框架支持和不支持的 CSS（英文） |
+| [`/zh/llms.txt`](https://brayer.zerx.dev/zh/llms.txt) | 全部文档和组件的目录 |
+| [`/zh/llms-full.txt`](https://brayer.zerx.dev/zh/llms-full.txt) | 全部内容合成的一个文件 |
+| [`/css.md`](https://brayer.zerx.dev/css.md) | 框架支持和不支持的 CSS（英文） |
 | `/zh/docs/testing.md`、`/zh/components/button.md` | 任意文档页或组件页的 Markdown 版本：把网址末尾的 `/` 换成 `.md` |
 
 ## 通用规则
@@ -67,7 +67,7 @@ npx skills add zerx-lab/brayer@v0.2.0 --skill brayer
 
 ## CSS 规则
 
-样式写在 `.css` 文件里，用 `sheet!` 加载。它在编译时检查文件，用了框架不支持的属性会编译失败。框架支持大部分 CSS，但不是全部，用到不常见的写法前先查[支持的 CSS 列表](https://brayer.pages.dev/css.md)。常见的错误有：
+样式写在 `.css` 文件里，用 `sheet!` 加载。它在编译时检查文件，用了框架不支持的属性会编译失败。框架支持大部分 CSS，但不是全部，用到不常见的写法前先查[支持的 CSS 列表](https://brayer.zerx.dev/css.md)。常见的错误有：
 
 | 不支持 | 改用 |
 | --- | --- |

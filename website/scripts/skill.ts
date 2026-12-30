@@ -10,7 +10,7 @@ import { mkdirSync, rmSync } from "node:fs";
 import { dirname, relative } from "node:path";
 import { tag } from "../src/lib/setup";
 
-const site = new URL(process.env.SITE_URL ?? "https://brayer.pages.dev/").href;
+const site = new URL(process.env.SITE_URL ?? "https://brayer.zerx.dev/").href;
 const out = "../skills/brayer";
 
 const built = (path: string) => Bun.file(`dist/${path}`).text();

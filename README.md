@@ -11,7 +11,7 @@
 
 Write interfaces with a DOM and CSS, drawn straight by the GPU. No embedded browser.
 
-[Website and docs](https://brayer.pages.dev) · [简体中文](README.zh-CN.md)
+[Website and docs](https://brayer.zerx.dev) · [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f62f0)](LICENSE)
 [![Rust: nightly](https://img.shields.io/badge/rust-nightly-2f62f0)](rust-toolchain.toml)
@@ -37,9 +37,9 @@ brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.1" }
 
 Then copy that version's [`rust-toolchain.toml`](https://github.com/zerx-lab/brayer/blob/release/rust-toolchain.toml) and [`.cargo/config.toml`](https://github.com/zerx-lab/brayer/blob/release/.cargo/config.toml) to the same paths in your project. The right nightly installs itself. To update, change `tag`; [Releases](https://github.com/zerx-lab/brayer/releases) lists what changed in each version.
 
-The [docs](https://brayer.pages.dev/docs/) have the full code for a first window.
+The [docs](https://brayer.zerx.dev/docs/) have the full code for a first window.
 
-If you write code with AI, install the Brayer skill first. It contains the development rules, the docs and the component code, and is [updated with each version](https://brayer.pages.dev/docs/ai/):
+If you write code with AI, install the Brayer skill first. It contains the development rules, the docs and the component code, and is [updated with each version](https://brayer.zerx.dev/docs/ai/):
 
 ```sh
 npx skills add zerx-lab/brayer --skill brayer

@@ -50,7 +50,7 @@ try {
 /** What the release changes for apps, from the commits since the last one. */
 async function notes(): Promise<string> {
 	const last = await $`git describe --tags --abbrev=0`.nothrow().quiet();
-	if (last.exitCode !== 0) return "第一个版本。用法见[文档](https://brayer.pages.dev/zh/docs/)。";
+	if (last.exitCode !== 0) return "第一个版本。用法见[文档](https://brayer.zerx.dev/zh/docs/)。";
 	const previous = last.stdout.toString().trim();
 	const subjects = (await $`git log --reverse --format=%s ${previous}..HEAD`.text()).split("\n");
 	const changes = subjects.filter(s => /^(feat|fix|perf|refactor|build)\b/.test(s) && !/^\w+\((website|gallery|tools)\)/.test(s));

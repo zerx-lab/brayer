@@ -38,9 +38,9 @@ Agents that can open web pages can read the same content here:
 
 | Address | Content |
 | --- | --- |
-| [`/llms.txt`](https://brayer.pages.dev/llms.txt) | An index of every guide and component |
-| [`/llms-full.txt`](https://brayer.pages.dev/llms-full.txt) | All of it in one file |
-| [`/css.md`](https://brayer.pages.dev/css.md) | The CSS the framework supports, and what it rejects |
+| [`/llms.txt`](https://brayer.zerx.dev/llms.txt) | An index of every guide and component |
+| [`/llms-full.txt`](https://brayer.zerx.dev/llms-full.txt) | All of it in one file |
+| [`/css.md`](https://brayer.zerx.dev/css.md) | The CSS the framework supports, and what it rejects |
 | `/docs/testing.md`, `/components/button.md` | Any guide or component page as Markdown: its address with `.md` at the end |
 
 ## General rules
@@ -67,7 +67,7 @@ Agents that can open web pages can read the same content here:
 
 ## Rules for CSS
 
-Put styles in a `.css` file and load it with `sheet!`. It checks the file while compiling, so a property the framework does not support fails the build. The framework supports a large part of CSS, not all of it. Check the [list of supported CSS](https://brayer.pages.dev/css.md) before you use something unusual. These are the usual mistakes:
+Put styles in a `.css` file and load it with `sheet!`. It checks the file while compiling, so a property the framework does not support fails the build. The framework supports a large part of CSS, not all of it. Check the [list of supported CSS](https://brayer.zerx.dev/css.md) before you use something unusual. These are the usual mistakes:
 
 | Not supported | Write instead |
 | --- | --- |

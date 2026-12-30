@@ -2,6 +2,7 @@
 	"name": "brayer-tools",
 	"private": true,
 	"scripts": {
+		"gallery": "bun tools/gallery.ts",
 		"sync": "bun tools/sync.ts",
 		"test": "bun test tools"
 	},

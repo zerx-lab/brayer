@@ -1,0 +1,19 @@
+# The stocks app and a component page, on a desktop and on a phone.
+size 1440 900
+wait 100
+shot stocks
+click "#nav-table"
+wait 300
+shot table
+size 390 844
+wait 300
+shot table-phone
+click "#menu"
+wait 400
+shot drawer-phone
+click "#nav-stocks"
+wait 400
+shot stocks-phone
+click "#stock-ORBX"
+wait 100
+shot quote-phone

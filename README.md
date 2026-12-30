@@ -1,6 +1,11 @@
 <div align="center">
 
-# Brayer
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
+    <img src="assets/logo/logo.svg" alt="Brayer" height="72">
+  </picture>
+</h1>
 
 **纯 Rust 的原生 UI 框架**
 
@@ -27,6 +32,19 @@
 cargo run -p hello           # 打开示例窗口
 cargo run -p hello -- shot   # 无窗口渲染，截图输出到 target/shots
 ```
+
+## 组件展示
+
+[`examples/gallery`](examples/gallery) 是一个完整应用：实时刷新的行情页，加上 StencilKit 各组件的展示页。桌面、Web、iOS 和 Android 用的是同一套代码。
+
+```sh
+cargo run -p gallery             # macOS、Windows、Linux
+bun run gallery web --run        # 构建并打开本地服务，浏览器需支持 WebGPU
+bun run gallery ios --run        # 装到 iPhone 模拟器，需要 Xcode
+bun run gallery android --run    # 装到已连接的设备或模拟器，需要 Android SDK、NDK、JDK 和 Python 3.11+
+```
+
+不加 `--run` 只构建，产物在 `target/gallery`。在命令后加页面名可以直接打开该页，例如 `cargo run -p gallery -- button`；网页用 `#button`。
 
 ## 示例
 
@@ -59,7 +77,9 @@ doc.on(add, EventKind::Click, move |doc, _| {
 | --- | --- |
 | [`crates/brayer`](crates/brayer) | 框架入口，应用唯一需要依赖的 crate |
 | [`examples/hello`](examples/hello) | 最小示例应用 |
-| [`tools`](tools) | 框架版本同步工具 |
+| [`examples/gallery`](examples/gallery) | 组件展示应用 |
+| [`tools`](tools) | 框架版本同步、各端打包工具 |
+| [`website`](website) | 官网与文档 |
 
 ## 与 StencilKit 的关系
 

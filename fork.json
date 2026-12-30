@@ -21,7 +21,10 @@
 		},
 		{
 			"branch": "perf/keep-shaders-macos",
-			"pr": 1829
+			"pr": 1829,
+			"needs": [
+				"perf/keep-translated-msl"
+			]
 		},
 		{
 			"branch": "perf/idle-frame-memory",

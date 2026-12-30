@@ -1,0 +1,27 @@
+# Fast-forwards zerx-lab/tern's main to upstream. Never forces: if the fork's
+# main has commits of its own, the push fails.
+name: Sync tern fork
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: sync-tern
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: zerx-lab/tern
+          ref: main
+          fetch-depth: 0
+          # Deploy key of zerx-lab/tern with write access.
+          ssh-key: ${{ secrets.TERN_DEPLOY_KEY }}
+      - run: |
+          git fetch --no-tags https://github.com/stencil-hq/tern main
+          git push origin FETCH_HEAD:refs/heads/main

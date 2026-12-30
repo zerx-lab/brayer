@@ -9,7 +9,7 @@ anchors:
   - tools/sync.ts#Changes no branch, tag or pin
   - Cargo.toml#Every pin below names the
 ---
-本仓库的 `main` 是唯一长期分支,始终能编译,框架固定在一个已验证的版本;`feat/*`、`fix/*` 是短期分支,合并后删除;`sync/<日期>` 专用于升级框架,一次升级一个分支。
+本仓库在 `main` 上开发,始终能编译,框架固定在一个已验证的版本;`release` 指向最新发布的版本,只由 `tools/release.ts` 移动;`feat/*`、`fix/*` 是短期分支,合并后删除;`sync/<日期>` 专用于升级框架,一次升级一个分支。
 
 升级步骤:
 1. `bun tools/sync.ts` 试合成(只报告)。

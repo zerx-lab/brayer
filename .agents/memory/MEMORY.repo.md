@@ -7,6 +7,7 @@
 
 ## decision
 
+- `base-over-kit` — 自有组件走无样式的 brayer-base,直接基于 stencil-ui 写,不包装也不改造 stencil-kit
 - `fork-branch-rules` — fork(zerx-lab/tern)的分支规则:main 镜像上游,一个主题分支对应一个 PR,next 只用于合成
 - `framework-upgrade-flow` — 框架升级走 sync/<日期> 分支:试合成、测试、手动强推 next、打 tag、改 Cargo.toml 的 rev
 - `prs-outside-composition` — 上游 PR #1821、#1977 不属于 Brayer 用到的框架部分,有意不放进 fork.json

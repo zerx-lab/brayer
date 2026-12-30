@@ -165,3 +165,9 @@ export function componentSlug(component: Component): string {
 export function componentPath(component: Component): string {
 	return `${catalogOf(component)}/${componentSlug(component)}`;
 }
+
+/** The line that brings its types into scope, if it has any. */
+export function importOf({ source: { library, types } }: Component): string | undefined {
+	if (types.length === 0) return undefined;
+	return `use brayer::${library}::${types.length > 1 ? `{${types.join(", ")}}` : types[0]};`;
+}

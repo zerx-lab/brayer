@@ -26,6 +26,9 @@ export function href(locale: Locale, path = ""): string {
 	return `${parts.join("/")}/`.replace(/^(?!\/)/, "/");
 }
 
+/** The address of a file that every language has its own of ("docs/testing.md"). */
+export const fileHref = (locale: Locale, path: string) => href(locale, path).slice(0, -1);
+
 /** One route per language for `[...lang]` pages. */
 export function localeRoutes() {
 	return localeKeys.map(locale => ({

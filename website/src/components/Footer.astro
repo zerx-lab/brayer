@@ -1,5 +1,5 @@
 ---
-import { dictionaries, href, type Locale, localeKeys, locales } from "../i18n";
+import { dictionaries, fileHref, href, type Locale, localeKeys, locales } from "../i18n";
 import { docs } from "../lib/docs";
 import { framework, repository, upstream } from "../lib/links";
 import CopyButton from "./CopyButton.astro";
@@ -23,6 +23,7 @@ const columns: { title: string; links: { label: string; href: string; lang?: str
 			{ label: t.footer.issues, href: `${repository}/issues` },
 			{ label: t.footer.framework, href: framework },
 			{ label: t.footer.upstream, href: upstream },
+			{ label: "llms.txt", href: fileHref(locale, "llms.txt") },
 		],
 	},
 	{

@@ -36,7 +36,7 @@ try {
 	await replace("Cargo.toml", /^version = ".*"$/m, `version = "${version}"`);
 	await replace("README.md", /tag = "v[^"]*"/, `tag = "${tag}"`);
 	await $`cargo update --workspace --offline`.quiet();
-	await $`cargo test --locked -p hello -p brayer-base`;
+	await $`cargo test --locked -p hello -p brayer-base -p brayer`;
 	await $`bun run build`.cwd(`${ROOT}/website`).quiet();
 } catch (error) {
 	await $`git restore .`;

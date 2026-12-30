@@ -3,7 +3,7 @@ import CodeBlock from "../components/CodeBlock.astro";
 import LiveDemo from "../components/LiveDemo.astro";
 import { dictionaries, href, type Locale } from "../i18n";
 import { componentText } from "../i18n/components";
-import { catalogOf, catalogs, type Component, componentPath } from "../lib/gallery";
+import { catalogOf, catalogs, type Component, componentPath, importOf } from "../lib/gallery";
 import { repository, source } from "../lib/links";
 import { catalogNav } from "../lib/nav";
 import Section from "./Section.astro";
@@ -17,7 +17,8 @@ const { locale, component } = Astro.props;
 const t = dictionaries[locale];
 const catalog = catalogOf(component);
 const { title, about } = componentText(locale, component);
-const { file, line, code, library, types } = component.source;
+const { file, line, code } = component.source;
+const use = importOf(component);
 const path = componentPath(component);
 const pageTitle = t[catalog].pageTitle(title);
 const description = t[catalog].pageDescription(title, about);
@@ -28,6 +29,7 @@ const related = catalogs[catalog].filter(other => other.group === component.grou
 	locale={locale}
 	path={path}
 	type="article"
+	markdown
 	title={`${pageTitle} | Brayer`}
 	description={description}
 	image={component.id}
@@ -49,15 +51,10 @@ const related = catalogs[catalog].filter(other => other.group === component.grou
 	<LiveDemo locale={locale} page={component.id} title={title} alt={t.components.shotAlt(title)} eager />
 
 	{
-		types.length > 0 && (
+		use && (
 			<section>
 				<h2>{t.components.imports}</h2>
-				<CodeBlock
-					locale={locale}
-					id="import"
-					code={`use brayer::${library}::${types.length > 1 ? `{${types.join(", ")}}` : types[0]};`}
-					lang="rust"
-				/>
+				<CodeBlock locale={locale} id="import" code={use} lang="rust" />
 			</section>
 		)
 	}

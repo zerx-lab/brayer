@@ -5,6 +5,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import { defaultLocale, locales } from "./src/i18n/locales";
+import { changedRules } from "./src/lib/framework";
 
 // Where the site is served from, path included: canonical links, the sitemap
 // and every internal link follow it.
@@ -50,6 +51,11 @@ export default defineConfig({
 				"astro:build:start": () => {
 					if (!existsSync("public/gallery/index.html")) {
 						throw new Error("public/gallery is missing: run `bun run gallery` first");
+					}
+					// The AI guide restates these rules by hand.
+					const changed = changedRules();
+					if (changed.length > 0) {
+						throw new Error(`the framework changed ${changed.join(", ")}: run \`bun run rules\` and update the AI guide`);
 					}
 				},
 			},

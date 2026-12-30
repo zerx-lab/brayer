@@ -30,8 +30,8 @@ function fromHello(path: string): string {
 }
 
 // The tag of the last release: tools/release.ts sets the version and tags it.
-const version = section("Cargo.toml", /^version = "(.*)"$/m);
-const dependency = `[dependencies]\nbrayer = { git = "${repository}", tag = "v${version}" }`;
+export const tag = `v${section("Cargo.toml", /^version = "(.*)"$/m)}`;
+const dependency = `[dependencies]\nbrayer = { git = "${repository}", tag = "${tag}" }`;
 
 /** What goes in Cargo.toml. */
 export const cargoToml = `${dependency}\n\n${section("Cargo.toml", /^(\[profile\.dev\]\n(?:\w.*\n)+)/m)}\n`;

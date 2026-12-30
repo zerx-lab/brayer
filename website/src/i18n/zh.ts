@@ -129,6 +129,16 @@ export const zh: Dictionary = {
 		pageTitle: title => `${title}：Rust 无样式 UI 组件`,
 		pageDescription: (title, about) => `Brayer Base 的 ${title} 无样式组件：${about}。提供在线演示和完整的 Rust 源码。`,
 	},
+	markdown: {
+		version: (tag, guides) =>
+			`本文对应 Brayer ${tag}。如果项目的 Cargo.toml 里是另一个 tag，请读那个版本的文档：把 ${guides} 里的 ${tag} 换成项目所用的 tag。`,
+		rules: url => `编写使用 Brayer 的代码前，先读这份规则：${url}`,
+		source: url =>
+			`代码来自 Gallery，一个用 Brayer 写的应用：${url} 。其中 \`demo\`、\`element\` 和 \`readout\` 是它自己排版用的小函数，不属于 Brayer。`,
+		cssTitle: "支持的 CSS",
+		cssAbout: "框架支持的属性、值、选择器和 at-rule，以及不支持的写法（英文）",
+		full: "以上全部内容合成的一个文件",
+	},
 	notFound: {
 		title: "找不到页面",
 		text: "这个页面不存在，或者已经移走。",

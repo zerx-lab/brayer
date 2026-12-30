@@ -134,6 +134,17 @@ export const en = {
 		pageDescription: (title: string, about: string) =>
 			`${title} in Brayer Base, unstyled components for Rust. ${about}. See it live with the Rust source.`,
 	},
+	/** Only in the Markdown for coding agents, see lib/markdown.ts. */
+	markdown: {
+		version: (tag: string, guides: string) =>
+			`This describes Brayer ${tag}. If the project's Cargo.toml names another tag, read the guides of that version: put its tag in place of ${tag} in ${guides}`,
+		rules: (url: string) => `Before you write code that uses Brayer, read the rules in ${url}`,
+		source: (url: string) =>
+			`Code from the gallery, a Brayer app: ${url}. \`demo\`, \`element\` and \`readout\` are its own helpers that lay out the page, not part of Brayer.`,
+		cssTitle: "Supported CSS",
+		cssAbout: "The properties, values, selectors and at-rules the framework supports, and what it rejects",
+		full: "All of the above in one file",
+	},
 	notFound: {
 		title: "Page not found",
 		text: "This page does not exist or has moved.",

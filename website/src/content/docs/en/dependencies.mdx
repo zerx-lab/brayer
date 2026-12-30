@@ -39,7 +39,8 @@ To update:
 
 1. Change the `tag` in `Cargo.toml` to the new version. The framework moves along with it.
 2. Compare your `rust-toolchain.toml` and `.cargo/config.toml` with the ones above and update what differs.
-3. Run `cargo test` to check your app, then commit `Cargo.toml` and `Cargo.lock`.
+3. If you gave a coding agent [the rules for Brayer](../ai/), download them again.
+4. Run `cargo test` to check your app, then commit `Cargo.toml` and `Cargo.lock`.
 
 If the new version causes trouble, change the `tag` back.
 

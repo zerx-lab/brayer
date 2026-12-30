@@ -8,6 +8,7 @@
 		"dev": "astro dev",
 		"check": "astro check",
 		"build": "astro check && astro build",
+		"pages": "bun scripts/pages.ts",
 		"preview": "astro preview"
 	},
 	"dependencies": {

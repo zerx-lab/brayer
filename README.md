@@ -11,6 +11,8 @@
 
 用 DOM 和 CSS 写界面，由 GPU 直接渲染，不内嵌浏览器。
 
+[官网与文档](https://brayer.pages.dev)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f62f0)](LICENSE)
 [![Rust: nightly](https://img.shields.io/badge/rust-nightly-2f62f0)](rust-toolchain.toml)
 

@@ -5,7 +5,7 @@ import { defaultLocale, locales } from "./src/i18n/locales";
 
 // Where the site is served from, path included: canonical links, the sitemap
 // and every internal link follow it.
-const url = new URL(process.env.SITE_URL ?? "https://zerx-lab.github.io/brayer/");
+const url = new URL(process.env.SITE_URL ?? "https://brayer.pages.dev/");
 
 export default defineConfig({
 	site: url.origin,

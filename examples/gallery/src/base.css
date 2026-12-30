@@ -51,6 +51,7 @@
 .b-radio[disabled],
 .b-button[disabled],
 .b-switch[disabled],
+.b-field[disabled],
 .b-select > [part='trigger'][disabled] { opacity: 0.45; pointer-events: none; }
 
 .b-switch { width: 36px; height: 20px; border: 1px solid var(--t1); }

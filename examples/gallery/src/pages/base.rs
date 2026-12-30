@@ -7,12 +7,12 @@ use brayer::{
 		ColorPickerChange, Combobox, ComboboxChange, Date, DatePicker, DatePickerChange, Dialog,
 		DialogKind, Editor, EditorChange, GridArea, GridLayout, GridLayoutChange, HoverCard, Input,
 		InputChange, Link, LinkOpen, NavStack, NavStackChange, NumberInput, NumberInputChange,
-		OtpInput, OtpInputChange, Pagination, PaginationChange, Popover, PopoverChange, Progress,
-		Radio, RadioGroup, RadioGroupChange, Resizable, ResizableChange, ResizablePanel, Select,
-		SelectChange, SelectOption, Slider, SliderChange, Switch, SwitchChange, Tab, TabList,
-		TabPanel, Table, TableColumn, TableSort, TableSortChange, Tabs, Time, TimeField,
-		TimeFieldChange, Toast, ToastAction, Toasts, Toggle, ToggleChange, ToggleGroup,
-		ToggleGroupChange, Tooltip, Tree, TreeChange, TreeItem, code::Diagnostic,
+		OtpInput, OtpInputChange, Pagination, PaginationChange, Popover, PopoverChange, Popup,
+		PopupDismiss, Progress, Radio, RadioGroup, RadioGroupChange, Resizable, ResizableChange,
+		ResizablePanel, Select, SelectChange, SelectOption, Slider, SliderChange, Switch,
+		SwitchChange, Tab, TabList, TabPanel, Table, TableColumn, TableSort, TableSortChange, Tabs,
+		Time, TimeField, TimeFieldChange, Toast, ToastAction, Toasts, Toggle, ToggleChange,
+		ToggleGroup, ToggleGroupChange, Tooltip, Tree, TreeChange, TreeItem, code::Diagnostic,
 	},
 	icons::{Icon, IconHandle},
 	ui::{Document, EventKind, NodeId, Tag, placement::Side},
@@ -139,9 +139,16 @@ pub fn toggle(doc: &mut Document, page: NodeId) {
 		true
 	});
 
+	let stage = demo(doc, page, "Disabled");
+	let off = doc.mount_component::<Toggle>(stage, Toggle::default().disabled(true));
+	doc.add_class(off, "b-button");
+	doc.append_text(off, "Mute");
+}
+
+pub fn toggle_group(doc: &mut Document, page: NodeId) {
 	for (title, multiple, on, names) in [
-		("A group with one on", false, "Left", ["Left", "Center", "Right"]),
-		("A group with any number on", true, "Bold", ["Bold", "Italic", "Underline"]),
+		("One on", false, "Left", ["Left", "Center", "Right"]),
+		("Any number on", true, "Bold", ["Bold", "Italic", "Underline"]),
 	] {
 		let stage = demo(doc, page, title);
 		let group = doc.mount_component::<ToggleGroup>(
@@ -338,12 +345,16 @@ pub fn dialog(doc: &mut Document, page: NodeId) {
 	let stage = demo(doc, page, "Closed by Escape or a press outside");
 	let text = ["Share", "Share this board", "Anyone with the link can view it."];
 	asks(doc, stage, DialogKind::Dialog, text, &["Copy link", "Done"]);
+}
 
-	let stage = demo(doc, page, "Alert: wants an answer");
+pub fn alert_dialog(doc: &mut Document, page: NodeId) {
+	let stage = demo(doc, page, "A press outside does not close it");
 	let text = ["Delete", "Delete this board?", "This cannot be undone."];
 	asks(doc, stage, DialogKind::Alert, text, &["Cancel", "Delete"]);
+}
 
-	let stage = demo(doc, page, "Sheet: stands on an edge");
+pub fn sheet(doc: &mut Document, page: NodeId) {
+	let stage = demo(doc, page, "Stands on an edge of the window");
 	for (side, name) in [(Side::Left, "Left"), (Side::Right, "Right"), (Side::Below, "Bottom")] {
 		let text = [name, "Filters", "Narrow down what the board shows."];
 		asks(doc, stage, DialogKind::Sheet(side), text, &["Done"]);
@@ -368,14 +379,29 @@ pub fn input(doc: &mut Document, page: NodeId) {
 		.default_value("not an address");
 	let email = doc.mount_component::<Input>(stage, props.invalid(true));
 	doc.add_class(email, "b-field");
+}
 
-	let stage = demo(doc, page, "Several lines");
+pub fn textarea(doc: &mut Document, page: NodeId) {
+	let stage = demo(doc, page, "Enter starts a new line");
 	let props = Input::default()
 		.label("Note")
 		.placeholder("Note")
 		.multiline(true);
 	let note = doc.mount_component::<Input>(stage, props);
 	doc.add_class(note, "b-field");
+	let out = readout(doc, stage, "0 characters");
+	doc.on_action::<InputChange>(note, move |doc, change| {
+		doc.set_text(out, &format!("{} characters", change.value.chars().count()));
+		true
+	});
+
+	let stage = demo(doc, page, "Disabled");
+	let props = Input::default()
+		.label("Archived note")
+		.default_value("Archived notes\ncannot be edited.")
+		.multiline(true);
+	let archived = doc.mount_component::<Input>(stage, props.disabled(true));
+	doc.add_class(archived, "b-field");
 }
 
 const RUST: &str = "\
@@ -513,6 +539,57 @@ pub fn popover(doc: &mut Document, page: NodeId) {
 
 	let stage = demo(doc, page, "Sides, centered on the trigger");
 	stage_sides(doc, stage);
+}
+
+pub fn popup(doc: &mut Document, page: NodeId) {
+	let stage = demo(doc, page, "The app opens and closes it");
+	let button = text_button(doc, stage, Button::default(), "Details");
+	let details = move |open| Popup::default().anchor(button).gap(6.0).open(open);
+	let popup = doc.mount_component::<Popup>(stage, details(false));
+	doc.add_class(popup, "b-surface");
+	doc.append_text(popup, "Focus stays on the button");
+	let out = readout(doc, stage, "Closed");
+	doc.on(button, EventKind::Click, move |doc, _| {
+		let open = !Popup::is_open(doc, popup);
+		doc.patch_component::<Popup>(popup, details(open));
+		doc.set_text(out, if open { "Open" } else { "Closed by the button" });
+	});
+	doc.on_action::<PopupDismiss>(popup, move |doc, asked| {
+		doc.patch_component::<Popup>(popup, details(false));
+		doc.set_text(
+			out,
+			if asked.outside {
+				"Closed by a press outside"
+			} else {
+				"Closed by Escape"
+			},
+		);
+		true
+	});
+
+	let stage = demo(doc, page, "Beside a field while it has focus");
+	let props = Input::default().label("Password").placeholder("Password");
+	let field = doc.mount_component::<Input>(stage, props);
+	doc.add_class(field, "b-field");
+	let hint = move |open| {
+		Popup::default()
+			.anchor(field)
+			.side(Side::Right)
+			.gap(6.0)
+			.open(open)
+	};
+	let popup = doc.mount_component::<Popup>(stage, hint(false));
+	doc.add_class(popup, "b-surface");
+	doc.append_text(popup, "At least 12 characters");
+	for (event, open) in [(EventKind::Focus, true), (EventKind::Blur, false)] {
+		doc.on(field, event, move |doc, _| {
+			doc.patch_component::<Popup>(popup, hint(open));
+		});
+	}
+	doc.on_action::<PopupDismiss>(popup, move |doc, _| {
+		doc.patch_component::<Popup>(popup, hint(false));
+		true
+	});
 }
 
 pub fn tooltip(doc: &mut Document, page: NodeId) {

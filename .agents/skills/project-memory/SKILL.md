@@ -1,5 +1,7 @@
 ---
 name: project-memory
+metadata:
+  internal: true
 description: "项目记忆(.agents/memory)写入协议:何时学习/记住/更新/忘记/晋升一条记忆、条目格式、领域登记、防漂移锚点、敏感信息禁区、各 agent 原生记忆如何协调。当要写入或修改项目记忆、用户说“记住/忘掉/更新记忆”、发现记忆与代码冲突、或维护记忆工具时使用。Keywords: memory, 记忆, 项目记忆, 记住, 忘记, 忘掉, 学习, 更新记忆, remember, forget, learn, MEMORY.md, AREAS.md, .agents/memory, auto memory, 漂移, drift, 锚点, anchors, candidate, 候选, 晋升, promote"
 ---
 # 项目记忆协议

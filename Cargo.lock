@@ -244,7 +244,9 @@ name = "brayer"
 version = "0.1.0"
 dependencies = [
  "stencil-harness",
+ "stencil-icons",
  "stencil-kit",
+ "stencil-platform",
  "stencil-theme-geist",
  "stencil-ui",
  "stencil-window",

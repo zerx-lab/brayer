@@ -7,20 +7,22 @@ interface Props {
 	locale: Locale;
 	/** The gallery page to run. */
 	page: string;
+	/** Starts with the gallery's sidebar, as the page's screenshot must. */
+	sidebar?: boolean;
 	title: string;
 	alt: string;
 	/** Another screenshot for narrow screens. */
 	phoneShot?: string;
 	eager?: boolean;
 }
-const { locale, page, title, alt, phoneShot, eager = false } = Astro.props;
+const { locale, page, sidebar = false, title, alt, phoneShot, eager = false } = Astro.props;
 const t = dictionaries[locale].demo;
 const size = demoSize(locale);
 ---
 
 <figure
 	class:list={["demo", { "has-phone": phoneShot }]}
-	data-src={asset(`gallery/index.html#${page}`)}
+	data-src={asset(`gallery/index.html${sidebar ? "" : "?sidebar=closed"}#${page}`)}
 	data-title={t.frame(title)}
 	data-run={t.run}
 	data-stop={t.stop}

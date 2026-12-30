@@ -10,6 +10,7 @@ export const zh: Dictionary = {
 		breadcrumbs: "当前位置",
 		docs: "文档",
 		components: "组件",
+		base: "Base",
 		demo: "在线演示",
 		language: "语言",
 		copy: "复制代码",
@@ -107,6 +108,22 @@ export const zh: Dictionary = {
 		sourceText: "这就是上面演示的代码。其中 demo、element 和 readout 是 Gallery 用来排版页面的小函数。",
 		viewSource: "在 GitHub 上查看",
 		related: "同类组件",
+	},
+	base: {
+		title: "Base：Rust 无样式 UI 组件",
+		description: count =>
+			`${count} 个无样式组件，用来在 Rust 里搭建自己的设计系统：自带交互、焦点、键盘操作和无障碍支持，外观由你的 CSS 决定。`,
+		heading: "Base",
+		lead: "brayer::base 里的无样式组件，用来搭建自己的设计系统。自带交互、焦点、键盘操作和无障碍支持，外观全部由你的 CSS 决定。演示里的黑白线框是 Gallery 加的，组件本身不带。",
+		groups: {
+			Controls: "控件",
+			Fields: "输入",
+			Layout: "布局",
+			Overlays: "浮层",
+			Content: "内容与导航",
+		},
+		pageTitle: title => `${title}：Rust 无样式 UI 组件`,
+		pageDescription: (title, about) => `Brayer Base 的 ${title} 无样式组件：${about}。提供在线演示和完整的 Rust 源码。`,
 	},
 	notFound: {
 		title: "找不到页面",

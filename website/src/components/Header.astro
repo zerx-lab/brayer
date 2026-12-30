@@ -17,12 +17,14 @@ const t = dictionaries[locale];
 const links = [
 	{ label: t.site.docs, path: "docs" },
 	{ label: t.site.components, path: "components" },
+	{ label: t.site.base, path: "base" },
 ].map(link => ({
 	label: link.label,
 	href: href(locale, link.path),
 	current: path === link.path ? ("page" as const) : path.startsWith(`${link.path}/`) ? ("true" as const) : undefined,
 }));
 const others = localeKeys.filter(key => key !== locale);
+const sectionLabel = links.find(link => link.current)?.label ?? t.docs.nav;
 ---
 
 <header class="header">
@@ -63,7 +65,7 @@ const others = localeKeys.filter(key => key !== locale);
 				<a href={`${href(locale)}#demo`}>{t.site.demo}</a>
 				<a href={repository}>GitHub</a>
 			</nav>
-			{section.length > 0 && <SectionNav groups={section} label={path.startsWith("components") ? t.site.components : t.docs.nav} />}
+			{section.length > 0 && <SectionNav groups={section} label={sectionLabel} />}
 		</div>
 	</div>
 </dialog>

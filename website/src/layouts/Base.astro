@@ -64,6 +64,8 @@ const graph = [
 ];
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c");
 
+const pages = Object.fromEntries(localeKeys.map(key => [key, href(key, path)]));
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const speculation = JSON.stringify({
 	prefetch: [
@@ -79,6 +81,22 @@ const speculation = JSON.stringify({
 <html lang={locales[locale].lang} data-theme="brayer">
 	<head>
 		<meta charset="utf-8" />
+		{
+			/* Only the default language's addresses follow the system: the others name
+			   their language, and crawlers, which ask for English, must reach them. */
+			!noindex && locale === defaultLocale && (
+				<script is:inline define:vars={{ locale, pages }}>
+					try {
+						// Blocked storage throws here: without a stored choice, switching back to this page would never work.
+						const chosen = localStorage.getItem("language");
+						const wanted = (chosen ? [chosen] : navigator.languages)
+							.map(tag => tag.split("-")[0].toLowerCase())
+							.find(key => key in pages);
+						if (wanted && wanted !== locale) location.replace(pages[wanted] + location.search + location.hash);
+					} catch {}
+				</script>
+			)
+		}
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
 		<script is:inline>
@@ -131,6 +149,7 @@ const speculation = JSON.stringify({
 		<script>
 			import "../scripts/appearance";
 			import "../scripts/copy";
+			import "../scripts/language";
 		</script>
 	</body>
 </html>

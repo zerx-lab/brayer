@@ -13,7 +13,7 @@ const texts = localeKeys.map(locale => ({ locale, ...dictionaries[locale].notFou
 				<section lang={locales[locale].lang}>
 					{i === 0 ? <h1>{title}</h1> : <h2>{title}</h2>}
 					<p>{text}</p>
-					<a class="button" href={href(locale)}>
+					<a class="button" href={href(locale)} hreflang={locales[locale].lang}>
 						{home}
 					</a>
 				</section>

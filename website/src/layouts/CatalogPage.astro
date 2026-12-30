@@ -1,0 +1,102 @@
+---
+import CodeBlock from "../components/CodeBlock.astro";
+import LiveDemo from "../components/LiveDemo.astro";
+import { dictionaries, href, type Locale } from "../i18n";
+import { componentText } from "../i18n/components";
+import { catalogOf, catalogs, type Component, componentPath } from "../lib/gallery";
+import { repository } from "../lib/links";
+import { catalogNav } from "../lib/nav";
+import Section from "./Section.astro";
+
+/** One component of a catalog: its live demo, import and source. */
+interface Props {
+	locale: Locale;
+	component: Component;
+}
+const { locale, component } = Astro.props;
+const t = dictionaries[locale];
+const catalog = catalogOf(component);
+const { title, about } = componentText(locale, component);
+const { file, line, code, library, types } = component.source;
+const path = componentPath(component);
+const pageTitle = t[catalog].pageTitle(title);
+const description = t[catalog].pageDescription(title, about);
+const related = catalogs[catalog].filter(other => other.group === component.group && other !== component);
+---
+
+<Section
+	locale={locale}
+	path={path}
+	type="article"
+	title={`${pageTitle} | Brayer`}
+	description={description}
+	image={component.id}
+	heading={title}
+	lead={about}
+	section={catalogNav(locale, catalog, path)}
+	sectionLabel={t.site[catalog]}
+	crumbs={[{ label: t.site[catalog], path: catalog }, { label: title, path }]}
+	schema={[
+		{
+			"@type": "TechArticle",
+			headline: pageTitle,
+			description,
+			about: { "@type": "SoftwareSourceCode", name: "Brayer", codeRepository: repository, programmingLanguage: "Rust" },
+			author: { "@type": "Organization", name: "zerx-lab", url: "https://github.com/zerx-lab" },
+		},
+	]}
+>
+	<LiveDemo locale={locale} page={component.id} title={title} alt={t.components.shotAlt(title)} eager />
+
+	{
+		types.length > 0 && (
+			<section>
+				<h2>{t.components.imports}</h2>
+				<CodeBlock
+					locale={locale}
+					id="import"
+					code={`use brayer::${library}::${types.length > 1 ? `{${types.join(", ")}}` : types[0]};`}
+					lang="rust"
+				/>
+			</section>
+		)
+	}
+
+	<section>
+		<h2>{t.components.source}</h2>
+		<p class="note">
+			{t.components.sourceText}{" "}
+			<a class="more" href={`${repository}/blob/main/${file}#L${line}`}>{t.components.viewSource}</a>
+		</p>
+		<CodeBlock locale={locale} id="source" code={code} lang="rust" />
+	</section>
+
+	{
+		related.length > 0 && (
+			<section>
+				<h2>{t.components.related}</h2>
+				<ul role="list">
+					{related.map(other => {
+						const text = componentText(locale, other);
+						return (
+							<li>
+								<a href={href(locale, componentPath(other))}>{text.title}</a>
+								<span>{text.about}</span>
+							</li>
+						);
+					})}
+				</ul>
+			</section>
+		)
+	}
+</Section>
+
+<style>
+	section { margin-top: 48px; }
+	h2 { margin-bottom: 14px; font-size: 1.375rem; font-weight: 600; }
+	.note { max-width: 44em; margin-bottom: 16px; color: var(--text-soft); }
+	ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px 24px; }
+	li a { font-weight: 500; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+	li a:hover { color: var(--accent-text); }
+	li span { display: block; color: var(--text-soft); font-size: 0.875rem; }
+</style>

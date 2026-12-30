@@ -24,7 +24,9 @@ export interface PageSource {
 	code: string;
 	/** Titles of the page's demos. */
 	demos: string[];
-	/** The kit types it mounts or names. */
+	/** The `brayer` module its components come from. */
+	library: "base" | "kit";
+	/** The types of `library` it mounts or names. */
 	types: string[];
 }
 
@@ -88,12 +90,14 @@ function pageSource(module: string, name: string): PageSource {
 		.map(item => item.text)
 		.join("\n\n");
 
-	const imported = /\bkit::\{([^}]*)\}/.exec(text)?.[1]?.match(/\b[A-Z]\w+/g) ?? [];
+	const library = module === "base" ? "base" : "kit";
+	const imported = new RegExp(`\\b${library}::\\{([^}]*)\\}`).exec(text)?.[1]?.match(/\b[A-Z]\w+/g) ?? [];
 	return {
 		file: `examples/gallery/src/pages/${module}.rs`,
 		line: page.line,
 		code,
 		demos: [...page.text.matchAll(/\bdemo\(\s*doc,\s*page,\s*"([^"]+)"/g)].map(match => match[1] as string),
+		library,
 		types: imported.filter(type => new RegExp(`\\b${type}\\b`).test(code)),
 	};
 }
@@ -137,3 +141,24 @@ export const components = galleryPages.filter(
 );
 
 export type Component = (typeof components)[number];
+
+/** Each a menu of the site, a path and a section of the dictionaries. */
+export type Catalog = "components" | "base";
+
+export function catalogOf(component: Component): Catalog {
+	return component.source.library === "base" ? "base" : "components";
+}
+
+export const catalogs: Record<Catalog, Component[]> = {
+	components: components.filter(component => catalogOf(component) === "components"),
+	base: components.filter(component => catalogOf(component) === "base"),
+};
+
+/** Its name in the address: the gallery tells the unstyled ones apart by a prefix. */
+export function componentSlug(component: Component): string {
+	return catalogOf(component) === "base" ? component.id.replace(/^base-/, "") : component.id;
+}
+
+export function componentPath(component: Component): string {
+	return `${catalogOf(component)}/${componentSlug(component)}`;
+}

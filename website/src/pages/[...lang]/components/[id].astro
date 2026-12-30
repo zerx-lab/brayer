@@ -1,99 +1,16 @@
 ---
-import CodeBlock from "../../../components/CodeBlock.astro";
-import LiveDemo from "../../../components/LiveDemo.astro";
-import { dictionaries, href, localeRoutes } from "../../../i18n";
-import { componentText } from "../../../i18n/components";
-import Section from "../../../layouts/Section.astro";
-import { components } from "../../../lib/gallery";
-import { repository } from "../../../lib/links";
-import { componentsNav } from "../../../lib/nav";
+import { localeRoutes } from "../../../i18n";
+import CatalogPage from "../../../layouts/CatalogPage.astro";
+import { catalogs, componentSlug } from "../../../lib/gallery";
 
 export function getStaticPaths() {
 	return localeRoutes().flatMap(({ params, props: { locale } }) =>
-		components.map(component => ({ params: { ...params, id: component.id }, props: { locale, component } })),
+		catalogs.components.map(component => ({
+			params: { ...params, id: componentSlug(component) },
+			props: { locale, component },
+		})),
 	);
 }
-
-const { locale, component } = Astro.props;
-const t = dictionaries[locale];
-const { title, about } = componentText(locale, component);
-const { file, line, code, types } = component.source;
-const path = `components/${component.id}`;
-const description = t.components.pageDescription(title, about);
-const related = components.filter(other => other.group === component.group && other !== component);
 ---
 
-<Section
-	locale={locale}
-	path={path}
-	type="article"
-	title={`${t.components.pageTitle(title)} | Brayer`}
-	description={description}
-	image={component.id}
-	heading={title}
-	lead={about}
-	section={componentsNav(locale, path)}
-	sectionLabel={t.site.components}
-	crumbs={[{ label: t.site.components, path: "components" }, { label: title, path }]}
-	schema={[
-		{
-			"@type": "TechArticle",
-			headline: t.components.pageTitle(title),
-			description,
-			about: { "@type": "SoftwareSourceCode", name: "Brayer", codeRepository: repository, programmingLanguage: "Rust" },
-			author: { "@type": "Organization", name: "zerx-lab", url: "https://github.com/zerx-lab" },
-		},
-	]}
->
-	<LiveDemo locale={locale} page={component.id} title={title} alt={t.components.shotAlt(title)} eager />
-
-	{
-		types.length > 0 && (
-			<section>
-				<h2>{t.components.imports}</h2>
-				<CodeBlock
-					locale={locale}
-					id="import"
-					code={`use brayer::kit::${types.length > 1 ? `{${types.join(", ")}}` : types[0]};`}
-					lang="rust"
-				/>
-			</section>
-		)
-	}
-
-	<section>
-		<h2>{t.components.source}</h2>
-		<p class="note">
-			{t.components.sourceText}{" "}
-			<a class="more" href={`${repository}/blob/main/${file}#L${line}`}>{t.components.viewSource}</a>
-		</p>
-		<CodeBlock locale={locale} id="source" code={code} lang="rust" />
-	</section>
-
-	<section>
-		<h2>{t.components.related}</h2>
-		<ul role="list">
-			{
-				related.map(other => {
-					const text = componentText(locale, other);
-					return (
-						<li>
-							<a href={href(locale, `components/${other.id}`)}>{text.title}</a>
-							<span>{text.about}</span>
-						</li>
-					);
-				})
-			}
-		</ul>
-	</section>
-</Section>
-
-<style>
-	section { margin-top: 48px; }
-	h2 { margin-bottom: 14px; font-size: 1.375rem; font-weight: 600; }
-	.note { max-width: 44em; margin-bottom: 16px; color: var(--text-soft); }
-	ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px 24px; }
-	li a { font-weight: 500; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
-	li a:hover { color: var(--accent-text); }
-	li span { display: block; color: var(--text-soft); font-size: 0.875rem; }
-</style>
+<CatalogPage {...Astro.props} />

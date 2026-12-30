@@ -6,7 +6,7 @@ import Shot from "../../components/Shot.astro";
 import { dictionaries, href, type Locale, localeRoutes } from "../../i18n";
 import { componentText } from "../../i18n/components";
 import Base from "../../layouts/Base.astro";
-import { components } from "../../lib/gallery";
+import { catalogs, componentPath } from "../../lib/gallery";
 import { framework, repository, upstream } from "../../lib/links";
 
 export const getStaticPaths = localeRoutes;
@@ -16,6 +16,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = dictionaries[locale].home;
+const { components } = catalogs;
 
 // The code is the hello example's own, so it always is what the picture shows.
 const hello = readFileSync("../examples/hello/src/main.rs", "utf8");
@@ -85,7 +86,7 @@ const schema = [
 			<h2>{t.demoHeading}</h2>
 			<p>{t.demoLead}</p>
 		</div>
-		<LiveDemo locale={locale} page="stocks" title="Stocks" alt={t.demoAlt} phoneShot="stocks-phone" />
+		<LiveDemo locale={locale} page="stocks" sidebar title="Stocks" alt={t.demoAlt} phoneShot="stocks-phone" />
 	</section>
 
 	<section class="wrap band">
@@ -134,7 +135,7 @@ const schema = [
 			{
 				components.map(component => (
 					<li>
-						<a href={href(locale, `components/${component.id}`)}>{componentText(locale, component).title}</a>
+						<a href={href(locale, componentPath(component))}>{componentText(locale, component).title}</a>
 					</li>
 				))
 			}

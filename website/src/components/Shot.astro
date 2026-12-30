@@ -5,6 +5,8 @@ import { Image } from "astro:assets";
 interface Props {
 	/** A name scripts/shots.ts renders. */
 	name: string;
+	/** Shows the component in use (its list open), where there is such a shot. */
+	used?: boolean;
 	alt: string;
 	sizes: string;
 	widths: number[];
@@ -17,11 +19,12 @@ interface Props {
 	mode?: "light" | "dark";
 	class?: string;
 }
-const { name, alt, sizes, widths, eager = false, mode: only, class: className } = Astro.props;
+const { name, used = false, alt, sizes, widths, eager = false, mode: only, class: className } = Astro.props;
 
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.webp", { eager: true });
 const shots = (only ? [only] : (["light", "dark"] as const)).map(mode => {
-	const file = files[`../assets/shots/${name}-${mode}.webp`];
+	const file =
+		(used && files[`../assets/shots/${name}-used-${mode}.webp`]) || files[`../assets/shots/${name}-${mode}.webp`];
 	if (!file) throw new Error(`no screenshot "${name}": add it to scripts/shots.ts and run \`bun run shots\``);
 	return { mode, src: file.default };
 });

@@ -1,7 +1,7 @@
 import { dictionaries, href, type Locale } from "../i18n";
 import { componentText } from "../i18n/components";
 import { docs } from "./docs";
-import { components } from "./gallery";
+import { type Catalog, catalogs, componentPath } from "./gallery";
 
 export interface NavGroup {
 	title: string;
@@ -18,18 +18,18 @@ export async function docsNav(locale: Locale, path: string): Promise<NavGroup[]>
 	return [{ title: dictionaries[locale].docs.heading, items }];
 }
 
-/** The component pages by group, with the one at `path` marked. */
-export function componentsNav(locale: Locale, path: string): NavGroup[] {
-	const names: Record<string, string> = dictionaries[locale].components.groups;
-	return Object.entries(Object.groupBy(components, component => component.group)).map(([group, members = []]) => {
+/** The pages of `catalog` by group, with the one at `path` marked. */
+export function catalogNav(locale: Locale, catalog: Catalog, path: string): NavGroup[] {
+	const names: Record<string, string> = dictionaries[locale][catalog].groups;
+	return Object.entries(Object.groupBy(catalogs[catalog], component => component.group)).map(([group, members = []]) => {
 		const title = names[group];
-		if (!title) throw new Error(`no ${locale} name for the component group "${group}"`);
+		if (!title) throw new Error(`no ${locale} name for the ${catalog} group "${group}"`);
 		return {
 			title,
 			items: members.map(component => ({
 				label: componentText(locale, component).title,
-				href: href(locale, `components/${component.id}`),
-				current: path === `components/${component.id}`,
+				href: href(locale, componentPath(component)),
+				current: path === componentPath(component),
 			})),
 		};
 	});

@@ -29,6 +29,7 @@ doc.add_style(sheet!("app.css"));
 - `@media` takes `max-width` and `max-height` in px, not `min-width` or ranges like `width < 600px`. Write the wide layout first and narrow it down.
 - `aspect-ratio`, `grid-template-areas`, `@supports`, `@import` and `@property` are not supported.
 - `@font-face` is ignored. Register fonts from Rust.
+- On the web an app cannot draw with the fonts installed on the computer, and the built-in ones have no Chinese, Japanese, Korean or Arabic. Register a font for such text, or it shows as boxes. The gallery fetches one when it is first needed: see [`fonts.rs`](https://github.com/zerx-lab/brayer/blob/main/examples/gallery/src/fonts.rs).
 - `dvh`, `svh` and `lvh` do not exist. A window has no address bar, so use `vh`.
 
 An unknown property or a bad value drops only that declaration, and the error names its line and column. The rest of the sheet applies.

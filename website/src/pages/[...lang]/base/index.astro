@@ -1,0 +1,8 @@
+---
+import { localeRoutes } from "../../../i18n";
+import Catalog from "../../../layouts/Catalog.astro";
+
+export const getStaticPaths = localeRoutes;
+---
+
+<Catalog locale={Astro.props.locale} catalog="base" />

@@ -1,4 +1,5 @@
 // Link previews: the logo over a screenshot, for the site and each component.
+import { existsSync } from "node:fs";
 import type { APIRoute, GetStaticPaths } from "astro";
 import sharp from "sharp";
 import logo from "../../../../assets/logo/logo.svg?raw";
@@ -15,7 +16,8 @@ const shotTop = 150;
 const shotHeight = height - shotTop;
 
 export const GET: APIRoute = async ({ props }) => {
-	const shot = await sharp(`src/assets/shots/${props.shot}-light.webp`)
+	const used = `src/assets/shots/${props.shot}-used-light.webp`;
+	const shot = await sharp(existsSync(used) ? used : `src/assets/shots/${props.shot}-light.webp`)
 		.resize({ width: shotWidth })
 		.extract({ left: 0, top: 0, width: shotWidth, height: shotHeight })
 		.composite([

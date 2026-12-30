@@ -1,0 +1,16 @@
+---
+import { localeRoutes } from "../../../i18n";
+import CatalogPage from "../../../layouts/CatalogPage.astro";
+import { catalogs, componentSlug } from "../../../lib/gallery";
+
+export function getStaticPaths() {
+	return localeRoutes().flatMap(({ params, props: { locale } }) =>
+		catalogs.base.map(component => ({
+			params: { ...params, id: componentSlug(component) },
+			props: { locale, component },
+		})),
+	);
+}
+---
+
+<CatalogPage {...Astro.props} />

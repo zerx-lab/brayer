@@ -29,6 +29,7 @@ doc.add_style(sheet!("app.css"));
 - `@media` 只支持以 px 为单位的 `max-width` 和 `max-height`，不支持 `min-width` 和 `width < 600px` 这样的范围写法。请先写宽屏布局，再逐步适配窄屏。
 - 不支持 `aspect-ratio`、`grid-template-areas`、`@supports`、`@import` 和 `@property`。
 - `@font-face` 会被忽略，字体需要在 Rust 里注册。
+- 在网页上，应用用不了电脑里安装的字体，内置字体又不含中文、日文、韩文和阿拉伯文。显示这些文字要自己注册字体，否则会变成方框。Gallery 的做法是用到时再下载，见 [`fonts.rs`](https://github.com/zerx-lab/brayer/blob/main/examples/gallery/src/fonts.rs)。
 - 没有 `dvh`、`svh` 和 `lvh`。窗口没有地址栏，用 `vh` 就可以。
 
 遇到不认识的属性或错误的值，只会丢弃这一条声明，并在错误信息里给出行号和列号，其余样式照常生效。

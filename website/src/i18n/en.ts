@@ -8,6 +8,7 @@ export const en = {
 		breadcrumbs: "Breadcrumbs",
 		docs: "Docs",
 		components: "Components",
+		base: "Base",
 		demo: "Live demo",
 		language: "Language",
 		copy: "Copy code",
@@ -110,6 +111,23 @@ export const en = {
 			"This is the code of the demo above. demo, element and readout are small helpers of the gallery that lay out the page.",
 		viewSource: "View on GitHub",
 		related: "More in this group",
+	},
+	base: {
+		title: "Base: unstyled Rust UI components",
+		description: (count: number) =>
+			`${count} unstyled components for building your own design system in Rust: behavior, focus, keyboard and accessibility are built in, the look is your CSS.`,
+		heading: "Base",
+		lead: "Unstyled components in brayer::base, for a design system of your own. Behavior, focus, keyboard and accessibility are built in; every visual choice is your CSS. The plain outlines in the demos are the gallery's, not the components'.",
+		groups: {
+			Controls: "Controls",
+			Fields: "Fields",
+			Layout: "Layout",
+			Overlays: "Overlays",
+			Content: "Content and navigation",
+		},
+		pageTitle: (title: string) => `${title}: unstyled Rust UI component`,
+		pageDescription: (title: string, about: string) =>
+			`${title} in Brayer Base, unstyled components for Rust. ${about}. See it live with the Rust source.`,
 	},
 	notFound: {
 		title: "Page not found",

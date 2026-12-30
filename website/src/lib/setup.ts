@@ -29,9 +29,9 @@ function fromHello(path: string): string {
 	return text;
 }
 
-// No `rev`: the reader's Cargo.lock pins the commit, and `cargo update brayer`
-// moves it together with the framework.
-const dependency = `[dependencies]\nbrayer = { git = "${repository}" }`;
+// The tag of the last release: tools/release.ts sets the version and tags it.
+const version = section("Cargo.toml", /^version = "(.*)"$/m);
+const dependency = `[dependencies]\nbrayer = { git = "${repository}", tag = "v${version}" }`;
 
 /** What goes in Cargo.toml. */
 export const cargoToml = `${dependency}\n\n${section("Cargo.toml", /^(\[profile\.dev\]\n(?:\w.*\n)+)/m)}\n`;

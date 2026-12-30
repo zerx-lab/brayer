@@ -32,10 +32,10 @@
 
 ```toml
 [dependencies]
-brayer = { git = "https://github.com/zerx-lab/brayer" }
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.0" }
 ```
 
-再把本仓库的 [`rust-toolchain.toml`](rust-toolchain.toml) 和 [`.cargo/config.toml`](.cargo/config.toml) 复制到项目里的相同位置，所需的 nightly 会自动安装。更新版本用 `cargo update brayer`。
+再把这个版本的 [`rust-toolchain.toml`](https://github.com/zerx-lab/brayer/blob/release/rust-toolchain.toml) 和 [`.cargo/config.toml`](https://github.com/zerx-lab/brayer/blob/release/.cargo/config.toml) 复制到项目里的相同位置，所需的 nightly 会自动安装。更新时改 `tag`，各版本的改动见 [Releases](https://github.com/zerx-lab/brayer/releases)。
 
 第一个窗口的完整代码见[文档](https://brayer.pages.dev/zh/docs/)。
 

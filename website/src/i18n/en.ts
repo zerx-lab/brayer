@@ -59,7 +59,7 @@ export const en = {
 		or: "or",
 		startHeading: "One dependency",
 		startText:
-			"You need rustup. The pinned nightly toolchain installs itself. There is no repository to clone: Cargo fetches Brayer's source, and cargo update brayer moves to a newer version.",
+			"You need rustup. The pinned nightly toolchain installs itself. There is no repository to clone: Cargo fetches Brayer's source, and you update by changing the version.",
 		startLink: "Read the guide",
 		originHeading: "Built on StencilKit",
 		originText:

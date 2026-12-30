@@ -58,7 +58,7 @@ export const zh: Dictionary = {
 		or: "或",
 		startHeading: "只需要一个依赖",
 		startText:
-			"需要先装 rustup，指定版本的 nightly 工具链会自动安装。不用克隆仓库，Brayer 的源码由 Cargo 自动获取，更新时运行 cargo update brayer。",
+			"需要先装 rustup，指定版本的 nightly 工具链会自动安装。不用克隆仓库，Brayer 的源码由 Cargo 自动获取，更新时改一下版本号。",
 		startLink: "阅读入门文档",
 		originHeading: "基于 StencilKit",
 		originText:

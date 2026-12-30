@@ -7,7 +7,7 @@ order: 2
 import GuideCode from "../../../components/GuideCode.astro";
 import { cargoConfig, cargoToml, toolchain } from "../../../lib/setup";
 
-Brayer is not on crates.io yet, so projects refer to it by its Git address. `Cargo.toml` only holds the address; Cargo records the exact commit in `Cargo.lock`. Brayer's code stays the same until you run `cargo update`.
+Brayer is not on crates.io yet, so projects refer to it by its Git address and name a version with `tag`. Brayer's code stays the same until you change the `tag`, even if you run `cargo update`.
 
 ## Add it to an existing project
 
@@ -33,26 +33,21 @@ Then put [the code from Getting started](../getting-started/#create-a-project) i
 
 ## Move to a newer version
 
-```sh
-cargo update brayer
-```
+This page always names the latest version. [GitHub Releases](https://github.com/zerx-lab/brayer/releases) lists what changed in each one. To hear about new versions, choose Watch → Custom → Releases there.
 
-This moves Brayer to the latest commit on `main`, along with the framework it is built on. `Cargo.toml` stays as it is. Then:
+To update:
 
-1. Compare your `rust-toolchain.toml` and `.cargo/config.toml` with the ones above and update what differs.
-2. Run `cargo test` to check your app, then commit `Cargo.lock`.
+1. Change the `tag` in `Cargo.toml` to the new version. The framework moves along with it.
+2. Compare your `rust-toolchain.toml` and `.cargo/config.toml` with the ones above and update what differs.
+3. Run `cargo test` to check your app, then commit `Cargo.toml` and `Cargo.lock`.
 
-If the new version causes trouble, go back to a commit you name:
+If the new version causes trouble, change the `tag` back.
 
-```sh
-cargo update brayer --precise <commit hash>
-```
-
-`cargo update` without a package name updates every dependency, Brayer included. The API still changes during 0.1, so an update may need changes to your code. The [commit history](https://github.com/zerx-lab/brayer/commits/main) shows what is different.
+Before 1.0, a new middle number, such as 0.1 to 0.2, means the API changed and your code may need changes too. If only the last number is new, you can update as is.
 
 ## Downloading the source
 
-On the first build, Cargo downloads Brayer and the framework from GitHub, and the other dependencies from crates.io. It keeps them in `~/.cargo`, so each version is downloaded once and shared by all your projects.
+On the first build, Cargo downloads Brayer and the framework from GitHub, and the other dependencies from crates.io. It keeps them in `~/.cargo`, so each version is downloaded once and shared by all your projects. An update downloads only what changed, and if the framework is the same, it is not compiled again.
 
 If `git clone` works but Cargo's download fails, Cargo is usually missing the proxy or credentials you set up for Git. Have it download with your system's Git instead, in `~/.cargo/config.toml`:
 

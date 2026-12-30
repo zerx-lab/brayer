@@ -27,7 +27,7 @@ cargo run --release -- bundle
 Gallery 是仓库里的完整示例，所有平台用的是同一套代码。先克隆仓库，用它确认各平台的工具已经装好。构建脚本用 [Bun](https://bun.sh) 运行：
 
 ```sh
-git clone https://github.com/zerx-lab/brayer.git
+git clone --branch release https://github.com/zerx-lab/brayer.git
 cd brayer
 bun install
 bun run gallery web --run
@@ -45,8 +45,8 @@ bun run gallery android --run
 
 要打包自己的应用，参考这些文件：
 
-- [`tools/gallery.ts`](https://github.com/zerx-lab/brayer/blob/main/tools/gallery.ts)：各平台的构建步骤；
-- [`examples/gallery`](https://github.com/zerx-lab/brayer/tree/main/examples/gallery)：其中的 `web`、`ios` 和 `android` 目录是各平台的入口文件。
+- [`tools/gallery.ts`](https://github.com/zerx-lab/brayer/blob/release/tools/gallery.ts)：各平台的构建步骤；
+- [`examples/gallery`](https://github.com/zerx-lab/brayer/tree/release/examples/gallery)：其中的 `web`、`ios` 和 `android` 目录是各平台的入口文件。
 
 ## 图形 API
 

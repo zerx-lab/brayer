@@ -4,7 +4,7 @@ import LiveDemo from "../components/LiveDemo.astro";
 import { dictionaries, href, type Locale } from "../i18n";
 import { componentText } from "../i18n/components";
 import { catalogOf, catalogs, type Component, componentPath } from "../lib/gallery";
-import { repository } from "../lib/links";
+import { repository, source } from "../lib/links";
 import { catalogNav } from "../lib/nav";
 import Section from "./Section.astro";
 
@@ -66,7 +66,7 @@ const related = catalogs[catalog].filter(other => other.group === component.grou
 		<h2>{t.components.source}</h2>
 		<p class="note">
 			{t.components.sourceText}{" "}
-			<a class="more" href={`${repository}/blob/main/${file}#L${line}`}>{t.components.viewSource}</a>
+			<a class="more" href={`${source}/${file}#L${line}`}>{t.components.viewSource}</a>
 		</p>
 		<CodeBlock locale={locale} id="source" code={code} lang="rust" />
 	</section>

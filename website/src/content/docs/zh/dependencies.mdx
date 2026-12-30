@@ -7,7 +7,7 @@ order: 2
 import GuideCode from "../../../components/GuideCode.astro";
 import { cargoConfig, cargoToml, toolchain } from "../../../lib/setup";
 
-Brayer 还没有发布到 crates.io，项目通过 Git 地址引用它。`Cargo.toml` 里只写地址，具体用哪个提交由 Cargo 记在 `Cargo.lock` 里。只要不运行 `cargo update`，Brayer 的代码就不会变。
+Brayer 还没有发布到 crates.io，项目通过 Git 地址引用它，用 `tag` 指定版本。只要不改 `tag`，Brayer 的代码就不会变，运行 `cargo update` 也一样。
 
 ## 加入已有的项目
 
@@ -33,26 +33,21 @@ Brayer 还没有发布到 crates.io，项目通过 Git 地址引用它。`Cargo.
 
 ## 更新版本
 
-```sh
-cargo update brayer
-```
+本页写的总是最新版本。每个版本改了什么，见 [GitHub Releases](https://github.com/zerx-lab/brayer/releases)；在那里点 Watch → Custom → Releases，有新版本时会收到通知。
 
-这条命令把 Brayer 换到 `main` 分支的最新提交，它用到的框架也一起更新，不用改 `Cargo.toml`。之后：
+更新时：
 
-1. 对照上面的 `rust-toolchain.toml` 和 `.cargo/config.toml`，有变化就一起改。
-2. 运行 `cargo test`，确认应用仍然正常，再提交 `Cargo.lock`。
+1. 把 `Cargo.toml` 里的 `tag` 改成新版本，框架会跟着一起更新。
+2. 对照上面的 `rust-toolchain.toml` 和 `.cargo/config.toml`，有变化就一起改。
+3. 运行 `cargo test`，确认应用仍然正常，再提交 `Cargo.toml` 和 `Cargo.lock`。
 
-新版本有问题时，可以退回到指定的提交：
+新版本有问题时，把 `tag` 改回去就行。
 
-```sh
-cargo update brayer --precise <提交的哈希>
-```
-
-不带包名的 `cargo update` 会更新所有依赖，也包括 Brayer。0.1 版的 API 还会变动，更新后可能需要改代码。改动内容可以在[提交记录](https://github.com/zerx-lab/brayer/commits/main)里查看。
+1.0 之前，中间一位变化（例如 0.1 到 0.2）表示 API 有不兼容的改动，可能需要改代码；只有最后一位变化时可以直接更新。
 
 ## 下载源码
 
-首次构建时，Cargo 从 GitHub 下载 Brayer 和框架的源码，其他依赖来自 crates.io。源码缓存在 `~/.cargo`，同一版本只下载一次，多个项目共用。
+首次构建时，Cargo 从 GitHub 下载 Brayer 和框架的源码，其他依赖来自 crates.io。源码缓存在 `~/.cargo`，同一版本只下载一次，多个项目共用。更新版本时只下载有变化的部分；如果框架没有变，也不用重新编译它。
 
 如果 `git clone` 能用而 Cargo 下载失败，通常是因为 Cargo 没有用上你给 Git 配置的代理或凭据。让 Cargo 改用系统里的 Git 来下载，在 `~/.cargo/config.toml` 里加上：
 

@@ -27,7 +27,7 @@ cargo run --release -- bundle
 The gallery is the repository's full example, one code base for every platform. Clone the repository and build the gallery first, to check that you have the tools for each platform. The build script runs on [Bun](https://bun.sh):
 
 ```sh
-git clone https://github.com/zerx-lab/brayer.git
+git clone --branch release https://github.com/zerx-lab/brayer.git
 cd brayer
 bun install
 bun run gallery web --run
@@ -45,8 +45,8 @@ Without `--run` the script only builds, into `target/gallery`. Add `--release` f
 
 To package your own app, follow these files:
 
-- [`tools/gallery.ts`](https://github.com/zerx-lab/brayer/blob/main/tools/gallery.ts) has the build steps for each platform.
-- [`examples/gallery`](https://github.com/zerx-lab/brayer/tree/main/examples/gallery) has each platform's entry files, in `web`, `ios` and `android`.
+- [`tools/gallery.ts`](https://github.com/zerx-lab/brayer/blob/release/tools/gallery.ts) has the build steps for each platform.
+- [`examples/gallery`](https://github.com/zerx-lab/brayer/tree/release/examples/gallery) has each platform's entry files, in `web`, `ios` and `android`.
 
 ## Graphics
 

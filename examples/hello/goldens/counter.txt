@@ -1,0 +1,8 @@
+# Three clicks count to three.
+shot start
+click "#add"
+click "#add"
+click "#add"
+hover "#count"
+wait 300
+shot counted

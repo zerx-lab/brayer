@@ -1,0 +1,10 @@
+[package]
+name = "hello"
+description = "A counter: the smallest Brayer app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+brayer.workspace = true

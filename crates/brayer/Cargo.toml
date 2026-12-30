@@ -1,0 +1,17 @@
+[package]
+name = "brayer"
+description = "Native UI for Rust: a retained DOM, CSS and a GPU renderer, without a web view."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+stencil-kit.workspace = true
+stencil-theme-geist.workspace = true
+stencil-ui.workspace = true
+stencil-window.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+stencil-harness.workspace = true

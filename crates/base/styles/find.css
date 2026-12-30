@@ -1,0 +1,30 @@
+/* Takes the kit's look off the code view's find bar. Loaded after the view's
+   sheet and no more specific than it, so an app's `.my-editor .find-bar` wins. */
+:where([part='editor']) .find-bar {
+	--ctl-r: 0;
+	--ctl-r-sm: 0;
+	--t1: inherit;
+	--t2: inherit;
+	--t3: inherit;
+	--t4: inherit;
+	--l1: inherit;
+	--l2: inherit;
+	border-radius: 0;
+	background: none;
+	backdrop-filter: none;
+	box-shadow: none;
+	animation: none;
+}
+:where([part='editor']) .find-toggle,
+:where([part='editor']) .find-button,
+:where([part='editor']) .find-replace-button {
+	border-radius: 0;
+}
+/* As wide as its text: the field takes the room, and all of it before there
+   is a count. */
+:where([part='editor']) .find-count {
+	min-width: 0;
+}
+:where([part='editor']) .find-count:empty {
+	display: none;
+}

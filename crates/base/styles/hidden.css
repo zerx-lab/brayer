@@ -1,0 +1,7 @@
+@layer brayer-base {
+	/* A `display` the app gives the element must not show it closed. */
+	:host[hidden],
+	:host > [hidden] {
+		display: none !important;
+	}
+}

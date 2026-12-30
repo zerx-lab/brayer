@@ -1,0 +1,11 @@
+@layer brayer-base {
+	:host > [part='input'] {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: inherit;
+	}
+}

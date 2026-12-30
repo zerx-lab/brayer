@@ -1,0 +1,12 @@
+@layer brayer-base {
+	:host {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: inherit;
+		text-decoration: none;
+	}
+}

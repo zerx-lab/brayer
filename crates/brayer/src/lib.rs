@@ -7,6 +7,7 @@
 //! `#[brayer::app]` needs the paths of the runtime and the harness:
 //! `crate = brayer::window, harness_crate = brayer::harness`.
 
+pub use brayer_base as base;
 #[cfg(not(target_arch = "wasm32"))]
 pub use stencil_harness as harness;
 pub use stencil_icons as icons;

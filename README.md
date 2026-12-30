@@ -78,6 +78,7 @@ doc.on(add, EventKind::Click, move |doc, _| {
 | 路径 | 内容 |
 | --- | --- |
 | [`crates/brayer`](crates/brayer) | 框架入口，应用唯一需要依赖的 crate |
+| [`crates/base`](crates/base) | 无样式组件：只管行为、焦点和无障碍，外观由应用的 CSS 决定 |
 | [`examples/hello`](examples/hello) | 最小示例应用 |
 | [`examples/gallery`](examples/gallery) | 组件展示应用 |
 | [`tools`](tools) | 框架版本同步、各端打包工具 |

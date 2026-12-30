@@ -7,7 +7,12 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[features]
+# `base::Editor`, a code editor.
+editor = ["brayer-base/editor"]
+
 [dependencies]
+brayer-base.workspace = true
 stencil-icons.workspace = true
 stencil-kit.workspace = true
 stencil-theme-geist.workspace = true

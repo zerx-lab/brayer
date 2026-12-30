@@ -11,13 +11,17 @@ publish = false
 
 [workspace.dependencies]
 brayer = { path = "crates/brayer" }
+brayer-base = { path = "crates/base" }
 
 # The framework, pinned to one revision of the fork. Every pin below names the
 # same revision: move them together.
+stencil-code = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-harness = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
+stencil-highlight = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-icons = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-kit = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-platform = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
+stencil-textbuf = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-theme-geist = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-ui = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 stencil-window = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
@@ -29,7 +33,9 @@ stencil-window = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533f
 android-activity = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 khronos-egl = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 mio = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
+syntect = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 tracing-core = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
+tree-sitter = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 x11rb = { git = "https://github.com/zerx-lab/tern", rev = "2fc58a85533fbed0982b19e6bb35d6f0a1980873" }
 
 [profile.dev]

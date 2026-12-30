@@ -1,0 +1,5 @@
+@layer brayer-base {
+	:host {
+		display: inline-block;
+	}
+}

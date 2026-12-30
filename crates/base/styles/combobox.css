@@ -1,0 +1,37 @@
+@layer brayer-base {
+	:host {
+		position: relative;
+		display: inline-block;
+	}
+
+	:host > [part='input'] {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: inherit;
+	}
+	:host > [part='list'] {
+		position: fixed;
+		box-sizing: border-box;
+		overflow-y: auto;
+	}
+
+	/* Read out, not seen. */
+	:host > [part='status'] {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* A `display` the app gives must not show what is closed or filtered out. */
+	:host > [part='list'][hidden],
+	:host > [part='list'] > [hidden] {
+		display: none !important;
+	}
+}

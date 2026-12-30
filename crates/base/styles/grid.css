@@ -1,0 +1,34 @@
+@layer brayer-base {
+	:host {
+		position: relative;
+	}
+
+	:host > [part='item'],
+	:host > [part='placeholder'] {
+		position: absolute;
+		box-sizing: border-box;
+	}
+
+	:host > [part='item'][data-dragging] {
+		z-index: 1;
+	}
+
+	:host > [part='item'] > [part='content'] {
+		width: 100%;
+		height: 100%;
+	}
+
+	:host > [part='item'] > [part='resize'] {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 14px;
+		height: 14px;
+		cursor: nwse-resize;
+	}
+
+	:host > [hidden],
+	:host > [part='item'] > [hidden] {
+		display: none !important;
+	}
+}

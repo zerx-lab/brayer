@@ -1,0 +1,20 @@
+[package]
+name = "brayer-base"
+description = "Unstyled UI components for Brayer: behavior, focus, overlays and accessibility, without a look."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# `Editor`. Its code view brings the kit and the syntax grammars, which nothing
+# else here needs.
+editor = ["dep:stencil-code", "dep:stencil-highlight", "dep:stencil-kit", "dep:stencil-textbuf"]
+
+[dependencies]
+stencil-code = { workspace = true, optional = true }
+stencil-highlight = { workspace = true, optional = true }
+stencil-kit = { workspace = true, optional = true }
+stencil-textbuf = { workspace = true, optional = true }
+stencil-ui.workspace = true

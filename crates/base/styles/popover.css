@@ -1,0 +1,12 @@
+@layer brayer-base {
+	:host {
+		position: fixed;
+		box-sizing: border-box;
+		overflow-y: auto;
+	}
+
+	/* A `display` the app gives the surface must not show it closed. */
+	:host[hidden] {
+		display: none !important;
+	}
+}

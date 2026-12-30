@@ -1,0 +1,14 @@
+@layer brayer-base {
+	:host {
+		position: relative;
+	}
+
+	/* Takes the presses and the keys; the slots show the digits. */
+	:host > [part='input'] {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+	}
+}

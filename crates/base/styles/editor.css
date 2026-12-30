@@ -1,0 +1,8 @@
+@layer brayer-base {
+	/* The code view fills it and scrolls itself. */
+	:host {
+		display: flex;
+		min-width: 0;
+		overflow: hidden;
+	}
+}

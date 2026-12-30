@@ -1,0 +1,11 @@
+@layer brayer-base {
+	:host {
+		position: fixed;
+		inset: 0;
+	}
+
+	/* A `display` the app gives the backdrop must not show it closed. */
+	:host[hidden] {
+		display: none !important;
+	}
+}

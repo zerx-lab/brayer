@@ -1,10 +1,12 @@
 ---
 title: Building an interface
 description: Describe a native interface in Rust with the ui! macro, update elements, handle events and mount Brayer's ready-made components.
-order: 2
+order: 3
 ---
 
 A Brayer window shows a `Document`: a tree of elements like a web page's DOM. You describe it with markup, keep the ids of the elements you want to change, and change them directly. Nothing is re-rendered or compared behind your back.
+
+You can try the examples below in the `boot` function of the project from [Getting started](../getting-started/). In them, `doc` is a `&mut Document`, which `boot` writes as `&mut doc`. `parent` is the element to put things in; at the top level that is `doc.body()`.
 
 ## Markup
 

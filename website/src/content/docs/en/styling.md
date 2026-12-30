@@ -1,7 +1,7 @@
 ---
 title: CSS and themes
 description: Style native Rust apps with real CSS. Which properties, selectors and at-rules Brayer supports, what it leaves out, and how light and dark themes work.
-order: 3
+order: 4
 ---
 
 Brayer reads standard CSS and lays it out itself, without a browser. Put your rules in a `.css` file and add it to the document:
@@ -11,6 +11,25 @@ doc.add_style(sheet!("app.css"));
 ```
 
 `sheet!` compiles the file into the app, so there is nothing to ship beside it.
+
+## Change styles without recompiling
+
+During development, an open window can read your edited CSS directly. Compile the app, then open its window with `--control`:
+
+```sh
+cargo build
+./target/debug/my-app --control /tmp/my-app.sock
+```
+
+After saving a CSS file, run this in the project's folder from another terminal:
+
+```sh
+./target/debug/my-app ctl css reload
+```
+
+The window takes on the new styles at once and the app keeps its state. `my-app` is the project from Getting started; use your app's name. The commands run the compiled program directly, because `cargo run` would recompile after a change to the CSS.
+
+On Windows, use a port instead: add `--control 7420`, or any free port, to both commands, as in `my-app ctl --control 7420 css reload`.
 
 ## What is supported
 

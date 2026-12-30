@@ -1,0 +1,77 @@
+---
+title: Dependencies and updates
+description: Add Brayer to an existing Rust project, move to a newer version, and build offline or behind a proxy.
+order: 2
+---
+
+import GuideCode from "../../../components/GuideCode.astro";
+import { cargoConfig, cargoToml, toolchain } from "../../../lib/setup";
+
+Brayer is not on crates.io yet, so projects refer to it by its Git address. `Cargo.toml` only holds the address; Cargo records the exact commit in `Cargo.lock`. Brayer's code stays the same until you run `cargo update`.
+
+## Add it to an existing project
+
+**1. `Cargo.toml`**: add Brayer.
+
+<GuideCode code={cargoToml} lang="toml" />
+
+`[profile.dev]` is a suggestion: a little optimization keeps the interface smooth in debug builds. In a workspace, `[dependencies]` goes to the crate that uses Brayer and `[profile.dev]` to the root `Cargo.toml`.
+
+**2. `rust-toolchain.toml`**, in the project's root: name the nightly version. The whole project then compiles with it.
+
+<GuideCode code={toolchain} lang="toml" />
+
+**3. `.cargo/config.toml`**, in the project's root: set each platform's compiler options.
+
+<GuideCode code={cargoConfig} lang="toml" />
+
+- Windows: an 8 MiB stack, so that a deeply nested interface does not overflow it. The C runtime is linked in, so your users don't have to install it.
+- Web: SIMD instructions are on.
+- macOS: the app runs on macOS 11 and newer.
+
+Then put [the code from Getting started](../getting-started/#create-a-project) in `main.rs` to open your first window.
+
+## Move to a newer version
+
+```sh
+cargo update brayer
+```
+
+This moves Brayer to the latest commit on `main`, along with the framework it is built on. `Cargo.toml` stays as it is. Then:
+
+1. Compare your `rust-toolchain.toml` and `.cargo/config.toml` with the ones above and update what differs.
+2. Run `cargo test` to check your app, then commit `Cargo.lock`.
+
+If the new version causes trouble, go back to a commit you name:
+
+```sh
+cargo update brayer --precise <commit hash>
+```
+
+`cargo update` without a package name updates every dependency, Brayer included. The API still changes during 0.1, so an update may need changes to your code. The [commit history](https://github.com/zerx-lab/brayer/commits/main) shows what is different.
+
+## Downloading the source
+
+On the first build, Cargo downloads Brayer and the framework from GitHub, and the other dependencies from crates.io. It keeps them in `~/.cargo`, so each version is downloaded once and shared by all your projects.
+
+If `git clone` works but Cargo's download fails, Cargo is usually missing the proxy or credentials you set up for Git. Have it download with your system's Git instead, in `~/.cargo/config.toml`:
+
+```toml
+[net]
+git-fetch-with-cli = true
+```
+
+## Building offline
+
+Download every dependency while you have a connection. After that you can build without one:
+
+```sh
+cargo fetch
+cargo build --offline
+```
+
+`cargo vendor` does not work at the moment: its copy of the framework lacks the font files and does not compile.
+
+## Next
+
+[Build an interface](../interface/) with the `ui!` macro, events and components.

@@ -57,9 +57,9 @@ export const en = {
 		backend: "Drawn with",
 		platformsLink: "Building for each platform",
 		or: "or",
-		startHeading: "Run it in two commands",
+		startHeading: "One dependency",
 		startText:
-			"You need rustup. The pinned nightly toolchain installs itself. Brayer is at 0.1 and not on crates.io yet, so start from the repository.",
+			"You need rustup. The pinned nightly toolchain installs itself. There is no repository to clone: Cargo fetches Brayer's source, and cargo update brayer moves to a newer version.",
 		startLink: "Read the guide",
 		originHeading: "Built on StencilKit",
 		originText:
@@ -81,6 +81,11 @@ export const en = {
 			"Guides to Brayer: set up a project, write an interface with the ui! macro and CSS, test it without a window and build for every platform.",
 		heading: "Documentation",
 		lead: "From the first window to a build for each platform.",
+		startHeading: "Start a project",
+		startText:
+			"Install rustup, create a project with cargo new, then set up these two files. Getting started has the full code of a first window.",
+		startLink: "Step by step",
+		existingLink: "Add Brayer to an existing project",
 		nav: "Documentation",
 		onThisPage: "On this page",
 		previous: "Previous",

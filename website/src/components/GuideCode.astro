@@ -1,0 +1,18 @@
+---
+// Code a guide takes from the repository. It looks like the guide's own code
+// blocks, and gets its copy button from the same script.
+import { Code } from "astro:components";
+
+interface Props {
+	code: string;
+	lang: "rust" | "css" | "sh" | "toml";
+}
+const { code, lang } = Astro.props;
+---
+
+<Code
+	code={code.trimEnd()}
+	lang={lang}
+	themes={{ light: "github-light-default", dark: "github-dark-default" }}
+	defaultColor="light-dark()"
+/>

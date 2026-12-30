@@ -1,8 +1,10 @@
 ---
+import CodeBlock from "../../../components/CodeBlock.astro";
 import { dictionaries, href, type Locale, localeRoutes } from "../../../i18n";
 import Section from "../../../layouts/Section.astro";
 import { docs } from "../../../lib/docs";
 import { docsNav } from "../../../lib/nav";
+import { overview } from "../../../lib/setup";
 
 export const getStaticPaths = localeRoutes;
 
@@ -24,6 +26,15 @@ const t = dictionaries[locale];
 	sectionLabel={t.docs.nav}
 	crumbs={[{ label: t.site.docs, path: "docs" }]}
 >
+	<section class="start">
+		<h2>{t.docs.startHeading}</h2>
+		<p>{t.docs.startText}</p>
+		<CodeBlock locale={locale} id="start" code={overview} lang="toml" />
+		<div class="links">
+			<a class="more" href={href(locale, "docs/getting-started")}>{t.docs.startLink}</a>
+			<a class="more" href={href(locale, "docs/dependencies")}>{t.docs.existingLink}</a>
+		</div>
+	</section>
 	<ol>
 		{
 			(await docs(locale)).map(doc => (
@@ -39,6 +50,9 @@ const t = dictionaries[locale];
 </Section>
 
 <style>
+	.start { margin-bottom: 40px; }
+	.start :global(.code) { margin-top: 16px; }
+	.links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
 	ol { list-style: none; border-top: 1px solid var(--line); }
 	li { position: relative; padding-block: 20px; border-bottom: 1px solid var(--line); }
 	h2 { font-size: 1.125rem; font-weight: 600; }

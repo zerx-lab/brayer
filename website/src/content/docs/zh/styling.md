@@ -1,7 +1,7 @@
 ---
 title: CSS 与主题
 description: 用标准 CSS 设置 Rust 原生应用的样式。介绍 Brayer 支持和不支持的属性、选择器和 at-rule，以及浅色、深色主题的用法。
-order: 3
+order: 4
 ---
 
 Brayer 直接解析标准 CSS 并自行布局，不依赖浏览器。把样式写在 `.css` 文件里，再加到 document 上：
@@ -11,6 +11,25 @@ doc.add_style(sheet!("app.css"));
 ```
 
 `sheet!` 会把文件编译进应用，发布时不需要附带样式文件。
+
+## 改样式不重新编译
+
+开发时可以让打开的窗口直接读取改过的 CSS。先编译，再带上 `--control` 打开窗口：
+
+```sh
+cargo build
+./target/debug/my-app --control /tmp/my-app.sock
+```
+
+保存 CSS 后，在另一个终端的项目目录里运行：
+
+```sh
+./target/debug/my-app ctl css reload
+```
+
+窗口会立即换上新样式，应用的状态不变。`my-app` 是快速开始里的项目名，请换成你的应用名。这里直接运行编译好的程序，因为 `cargo run` 发现 CSS 有改动会重新编译。
+
+Windows 上改用端口：两条命令都加上 `--control 7420`，端口号可以自选，例如 `my-app ctl --control 7420 css reload`。
 
 ## 支持的功能
 

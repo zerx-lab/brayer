@@ -28,7 +28,18 @@
 
 ## 快速开始
 
-需要 [rustup](https://rustup.rs)，工具链版本会按 `rust-toolchain.toml` 自动安装。
+需要 [rustup](https://rustup.rs)。在自己的项目里使用，不用克隆本仓库，在 `Cargo.toml` 里加上：
+
+```toml
+[dependencies]
+brayer = { git = "https://github.com/zerx-lab/brayer" }
+```
+
+再把本仓库的 [`rust-toolchain.toml`](rust-toolchain.toml) 和 [`.cargo/config.toml`](.cargo/config.toml) 复制到项目里的相同位置，所需的 nightly 会自动安装。更新版本用 `cargo update brayer`。
+
+第一个窗口的完整代码见[文档](https://brayer.pages.dev/zh/docs/)。
+
+在本仓库里运行示例：
 
 ```sh
 cargo run -p hello           # 打开示例窗口

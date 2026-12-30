@@ -1,14 +1,14 @@
 ---
 title: Testing without a window
 description: Click, type and take screenshots of a native Rust app from a script, offscreen and in both themes, then assert on its state with cargo test.
-order: 4
+order: 5
 ---
 
 Every Brayer app can run offscreen. A script drives it like a user would and takes pictures. It needs a GPU or a software graphics driver, but no display.
 
 ## Take screenshots
 
-Scripts are text files with one command per line. This one is `examples/hello/goldens/counter.txt`:
+Scripts are text files with one command per line. This one drives the counter from [Getting started](../getting-started/). Save it as `goldens/counter.txt` in your project:
 
 ```txt
 # Three clicks count to three.
@@ -24,8 +24,8 @@ shot counted
 Run all scripts of an app with `shot`:
 
 ```sh
-cargo run -p hello -- shot
-cargo run -p hello -- shot --theme both
+cargo run -- shot
+cargo run -- shot --theme both
 ```
 
 The pictures go to `target/shots`, each with a JSON file of the layout. `--theme both` renders each script in light and in dark.
@@ -44,23 +44,25 @@ The pictures go to `target/shots`, each with a JSON file of the layout. `--theme
 | `wait 300` | Lets 300 ms pass, without really waiting |
 | `shot name` | Takes a picture |
 
-`cargo run -p hello -- help dev` prints the harness's own help.
+`cargo run -- help dev` prints the harness's own help.
 
 ## Assert in `cargo test`
 
-`Session` runs the same commands from a test and lets you read the document:
+`Session` runs the same commands from a test and lets you read the document. Put tests in a `#[cfg(test)] mod tests { … }` at the end of `main.rs` and run them with `cargo test`:
 
 ```rust
 use std::path::PathBuf;
 
 use brayer::harness::{Session, Viewport};
 
+use super::*;
+
 #[test]
 fn clicks_on_the_button_count_up() {
-	let mut session = Session::<Hello>::new(Vec::new()).expect("a GPU");
+	let mut session = Session::<MyApp>::new(Vec::new()).expect("a GPU");
 	let viewport = Viewport { width: 480.0, height: 320.0, scale: 1.0 };
 	session
-		.open("hello", PathBuf::new(), viewport, false, "")
+		.open("my-app", PathBuf::new(), viewport, false, "")
 		.expect("boots");
 
 	for _ in 0..3 {

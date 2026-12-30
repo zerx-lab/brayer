@@ -56,9 +56,9 @@ export const zh: Dictionary = {
 		backend: "图形 API",
 		platformsLink: "各平台的构建方法",
 		or: "或",
-		startHeading: "两条命令跑起来",
+		startHeading: "只需要一个依赖",
 		startText:
-			"需要先装 rustup，指定版本的 nightly 工具链会自动安装。Brayer 目前是 0.1 版，还没有发布到 crates.io，请从仓库开始使用。",
+			"需要先装 rustup，指定版本的 nightly 工具链会自动安装。不用克隆仓库，Brayer 的源码由 Cargo 自动获取，更新时运行 cargo update brayer。",
 		startLink: "阅读入门文档",
 		originHeading: "基于 StencilKit",
 		originText:
@@ -79,6 +79,10 @@ export const zh: Dictionary = {
 		description: "Brayer 文档：创建项目，用 ui! 宏和 CSS 写界面，不开窗口做测试，以及构建各平台的应用。",
 		heading: "文档",
 		lead: "从打开第一个窗口，到构建各平台的应用。",
+		startHeading: "新建项目",
+		startText: "先装好 rustup，用 cargo new 新建项目，再写好下面两个文件。第一个窗口的完整代码在快速开始里。",
+		startLink: "逐步讲解",
+		existingLink: "加入已有的 Rust 项目",
 		nav: "文档目录",
 		onThisPage: "本页内容",
 		previous: "上一篇",

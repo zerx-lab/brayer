@@ -46,7 +46,7 @@ const toc = headings.filter(heading => heading.depth === 2);
 >
 	<div class="prose"><Content /></div>
 	<p class="edit">
-		<a class="more" href={`${repository}/edit/main/website/src/content/docs/${doc.id}.md`}>{t.docs.edit}</a>
+		<a class="more" href={`${repository}/edit/main/website/${doc.filePath}`}>{t.docs.edit}</a>
 	</p>
 	<div class="pages">
 		{previous && <a href={href(locale, previous.path)} rel="prev"><span>{t.docs.previous}</span>{previous.data.title}</a>}

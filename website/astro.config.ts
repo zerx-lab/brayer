@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import { defaultLocale, locales } from "./src/i18n/locales";
@@ -17,6 +18,7 @@ export default defineConfig({
 	base: url.pathname,
 	trailingSlash: "always",
 	integrations: [
+		mdx(),
 		sitemap({
 			i18n: {
 				defaultLocale,

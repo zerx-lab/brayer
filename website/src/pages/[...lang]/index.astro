@@ -8,6 +8,7 @@ import { componentText } from "../../i18n/components";
 import Base from "../../layouts/Base.astro";
 import { catalogs, componentPath } from "../../lib/gallery";
 import { framework, repository, upstream } from "../../lib/links";
+import { overview } from "../../lib/setup";
 
 export const getStaticPaths = localeRoutes;
 
@@ -170,12 +171,7 @@ const schema = [
 			<p>{t.startText}</p>
 			<a class="more" href={href(locale, "docs/getting-started")}>{t.startLink}</a>
 		</div>
-		<CodeBlock
-			locale={locale}
-			id="start"
-			code={`git clone ${repository}.git && cd brayer\ncargo run -p hello`}
-			lang="sh"
-		/>
+		<CodeBlock locale={locale} id="start" code={overview} lang="toml" />
 	</section>
 
 	<section class="wrap band origin">

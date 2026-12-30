@@ -1,0 +1,129 @@
+---
+title: 快速开始
+description: 配置 Cargo.toml，运行第一个 Rust 原生窗口，看懂代码，再动手改界面。
+order: 1
+---
+
+import GuideCode from "../../../components/GuideCode.astro";
+import { appCss, cargoConfig, cargoToml, mainRs, toolchain } from "../../../lib/setup";
+
+跟着这一篇，你会得到一个自己的 Brayer 项目，并给它加上一个按钮。不需要克隆 Brayer 仓库。
+
+## 准备工作
+
+- 安装 [rustup](https://rustup.rs)。Brayer 需要指定版本的 nightly 工具链，在项目里写明版本后，首次构建时会自动安装，不影响你其他项目用的 Rust 版本。
+- 安装系统的 C 工具链：macOS 用 Xcode Command Line Tools，Windows 用 Visual Studio 生成工具，Linux 用发行版的 `build-essential` 或同类软件包。
+
+## 创建项目
+
+```sh
+cargo new my-app
+cd my-app
+```
+
+**1. `Cargo.toml`**：把末尾的 `[dependencies]` 换成下面的内容。
+
+<GuideCode code={cargoToml} lang="toml" />
+
+**2. `rust-toolchain.toml`**：在项目根目录新建，指定 nightly 版本。
+
+<GuideCode code={toolchain} lang="toml" />
+
+**3. `.cargo/config.toml`**：在项目根目录新建，写入各平台的编译选项。
+
+<GuideCode code={cargoConfig} lang="toml" />
+
+**4. `src/main.rs`**：全部换成下面的代码。
+
+<GuideCode code={mainRs} lang="rust" />
+
+**5. `src/app.css`**：新建样式文件。
+
+<GuideCode code={appCss} lang="css" />
+
+最后运行：
+
+```sh
+cargo run
+```
+
+运行后会打开一个计数器窗口。首次构建要下载并编译整个框架，需要几分钟，之后只编译改动的部分。
+
+开始写自己的应用时，把 `main.rs` 里的 `name`、`id` 和窗口标题 `title` 改成你的。`id` 是应用的唯一标识，一般用倒写的域名。
+
+## 看懂代码
+
+`src/main.rs` 里的各个部分：
+
+- `MyApp` 持有 `Document`，也就是窗口所显示的元素树，通过 `Doc` trait 交给框架。应用自己的数据也放在这个结构体里。
+- `preferences` 在启动时和系统设置变化时调用，`Theme::follow` 在这里切换浅色和深色。
+- `window` 设置窗口的标题和初始大小。
+- `#[brayer::app]` 生成 `main` 函数和命令行。`boot` 在启动时运行一次，界面就在这里创建。
+- `kit::install` 加入组件的样式和主题，`add_style` 加入你自己的样式。
+- `ui!` 创建元素，`ref` 记下元素的 id，之后用这个 id 挂载组件、监听事件和修改文字。
+
+## 动手改一改
+
+给计数器加一个“重置”按钮。两个按钮要共用同一个计数，所以用 `Rc` 包住它。先改 `main.rs` 开头的导入：
+
+```rust
+use std::{cell::Cell, rc::Rc};
+```
+
+再把 `boot` 里从 `let (mut count, mut add)` 到 `Ok(MyApp { doc })` 之前的部分换成：
+
+```rust
+let (mut count, mut add) = (NodeId::default(), NodeId::default());
+let mut reset = NodeId::default();
+let body = doc.body();
+ui!(retain &mut doc, body =>
+	<main class="app">
+		<h1>"Brayer"</h1>
+		<p id="count" ref={&mut count}>"0"</p>
+		<button id="add" ref={&mut add}></button>
+		<button id="reset" ref={&mut reset}></button>
+	</main>
+);
+Button::default()
+	.label("Add one")
+	.accent(true)
+	.mount_into(&mut doc, add);
+Button::default().label("Reset").mount_into(&mut doc, reset);
+
+let clicks = Rc::new(Cell::new(0_u32));
+doc.on(add, EventKind::Click, {
+	let clicks = clicks.clone();
+	move |doc, _| {
+		clicks.set(clicks.get() + 1);
+		doc.set_text(count, &clicks.get().to_string());
+	}
+});
+doc.on(reset, EventKind::Click, move |doc, _| {
+	clicks.set(0);
+	doc.set_text(count, "0");
+});
+```
+
+重新执行 `cargo run`，点几下 Add one，再点 Reset，数字会回到 0。
+
+## 常用命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `cargo run` | 编译并打开窗口 |
+| `cargo test` | 运行测试，不打开窗口 |
+| `cargo run -- shot` | 按 `goldens/` 里的脚本截图，脚本的写法见[无窗口测试](../testing/) |
+| `cargo build --release` | 生成优化后的可执行文件 |
+
+调样式时不用反复编译，[改完 CSS 可以直接更新到窗口里](../styling/#改样式不重新编译)。
+
+## 遇到问题
+
+- **`#![feature] may not be used on the stable release channel`**：没有用上指定的 nightly。确认项目根目录有 `rust-toolchain.toml`，并且 `cargo` 是由 rustup 安装的。
+- **下载源码很慢或失败**：见[下载源码](../dependencies/#下载源码)。
+
+## 下一步
+
+- [编写界面](../interface/)：`ui!` 宏、事件和组件的用法。
+- [依赖与更新](../dependencies/)：把 Brayer 加入已有的项目，或更新到新版本。
+- [组件](../../components/)：查看所有组件的演示和代码。

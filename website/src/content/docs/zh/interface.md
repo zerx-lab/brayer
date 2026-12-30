@@ -1,10 +1,12 @@
 ---
 title: 编写界面
 description: 用 Rust 的 ui! 宏描述原生界面，更新元素、处理事件，并使用 Brayer 自带的组件。
-order: 2
+order: 3
 ---
 
 Brayer 的窗口显示的是一个 `Document`，也就是和网页 DOM 类似的元素树。你用标签描述结构，保存要修改的元素 id，之后直接修改它们。框架不会在背后重新渲染整棵树再做对比。
+
+下面的例子都可以写在[快速开始](../getting-started/)那个项目的 `boot` 函数里。例子中的 `doc` 是 `&mut Document`，在 `boot` 里写作 `&mut doc`；`parent` 是要放入内容的元素，最外层用 `doc.body()`。
 
 ## 标签
 

@@ -1,25 +1,35 @@
 ---
 title: 各平台构建
 description: 用同一套 Rust 代码构建 macOS、Windows、Linux、Web、iOS 和 Android 应用，包括命令、所需工具和各平台使用的图形 API。
-order: 5
+order: 6
 ---
 
-Gallery 在所有平台上用的是同一套代码。它的构建脚本 `tools/gallery.ts` 可以作为打包自己应用的参考。
+桌面应用用 Cargo 就能构建。Web、iOS 和 Android 还需要额外的打包步骤，目前没有现成的命令行工具，要参考仓库里的示例自己配置。
 
 ## 桌面
 
-在 macOS、Windows 和 Linux 上直接用 Cargo 构建：
+在 macOS、Windows 和 Linux 上，在项目目录里运行：
 
 ```sh
-cargo run -p gallery
-cargo build -p gallery --release
+cargo build --release
+```
+
+可执行文件在 `target/release`，字体和样式都已经编译进去，不需要附带其他文件。
+
+在 macOS 上可以再打包成 `.app`，输出到 `target/bundle`：
+
+```sh
+cargo run --release -- bundle
 ```
 
 ## Web、iOS 和 Android
 
-这几个平台的构建脚本用 [Bun](https://bun.sh) 运行。先执行一次 `bun install`，然后：
+Gallery 是仓库里的完整示例，所有平台用的是同一套代码。先克隆仓库，用它确认各平台的工具已经装好。构建脚本用 [Bun](https://bun.sh) 运行：
 
 ```sh
+git clone https://github.com/zerx-lab/brayer.git
+cd brayer
+bun install
 bun run gallery web --run
 bun run gallery ios --run
 bun run gallery android --run
@@ -32,6 +42,11 @@ bun run gallery android --run
 | Android | Android SDK 和 NDK、JDK、Python 3.11 或更新版本，并设置 `ANDROID_HOME` | 安装到已连接的设备或模拟器 |
 
 不加 `--run` 时只构建，产物在 `target/gallery`。加上 `--release` 生成优化后的版本；Web 版始终是优化构建。
+
+要打包自己的应用，参考这些文件：
+
+- [`tools/gallery.ts`](https://github.com/zerx-lab/brayer/blob/main/tools/gallery.ts)：各平台的构建步骤；
+- [`examples/gallery`](https://github.com/zerx-lab/brayer/tree/main/examples/gallery)：其中的 `web`、`ios` 和 `android` 目录是各平台的入口文件。
 
 ## 图形 API
 

@@ -3,6 +3,7 @@
 	"private": true,
 	"scripts": {
 		"gallery": "bun tools/gallery.ts",
+		"release": "bun tools/release.ts",
 		"sync": "bun tools/sync.ts",
 		"test": "bun test tools"
 	},

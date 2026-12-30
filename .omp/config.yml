@@ -1,0 +1,4 @@
+# The framework fork, which most work here has to read or change.
+workspace:
+  additionalDirectories:
+    - ../tern

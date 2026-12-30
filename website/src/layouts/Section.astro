@@ -1,0 +1,80 @@
+---
+import type { ComponentProps } from "astro/types";
+import SectionNav from "../components/SectionNav.astro";
+import { dictionaries, href } from "../i18n";
+import type { NavGroup } from "../lib/nav";
+import Base, { type Crumb } from "./Base.astro";
+
+/** A page of the docs or the components: the section's pages beside the content. */
+type Props = Omit<ComponentProps<typeof Base>, "section" | "crumbs"> & {
+	section: NavGroup[];
+	sectionLabel: string;
+	crumbs: Crumb[];
+	heading: string;
+	lead: string;
+};
+const { section, sectionLabel, heading, lead, ...page } = Astro.props;
+const t = dictionaries[page.locale];
+---
+
+<Base {...page} section={section}>
+	<div class="wrap columns">
+		<aside class="side"><SectionNav groups={section} label={sectionLabel} /></aside>
+		<article>
+			{
+				page.crumbs.length > 1 && (
+					<nav class="crumbs" aria-label={t.site.breadcrumbs}>
+						<ol>
+							{page.crumbs.slice(0, -1).map(crumb => (
+								<li>
+									<a href={href(page.locale, crumb.path)}>{crumb.label}</a>
+								</li>
+							))}
+							<li aria-current="page">{page.crumbs.at(-1)?.label}</li>
+						</ol>
+					</nav>
+				)
+			}
+			<h1>{heading}</h1>
+			<p class="lead">{lead}</p>
+			<slot />
+		</article>
+		<slot name="aside" />
+	</div>
+</Base>
+
+<style>
+	.columns {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		gap: clamp(32px, 5vw, 64px);
+		align-items: start;
+
+		&:has(> :global(.toc)) { grid-template-columns: 220px minmax(0, 1fr) 190px; }
+	}
+	.side {
+		position: sticky;
+		top: var(--header);
+		max-height: calc(100svh - var(--header));
+		overflow-y: auto;
+		padding-block: 40px;
+		scrollbar-width: thin;
+	}
+	article { padding-top: 40px; }
+	.crumbs ol { display: flex; flex-wrap: wrap; padding: 0; color: var(--text-soft); font-size: 0.875rem; list-style: none; }
+	.crumbs li + li::before { content: "/"; margin-inline: 8px; color: var(--line-strong); }
+	.crumbs a { text-decoration: none; }
+	.crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+	h1 { margin-top: 10px; font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem); }
+	.lead { max-width: 44em; margin: 12px 0 32px; color: var(--text-soft); font-size: 1.0625rem; }
+
+	@media (max-width: 1100px) {
+		.columns:has(> :global(.toc)) { grid-template-columns: 220px minmax(0, 1fr); }
+		.columns > :global(.toc) { display: none; }
+	}
+	@media (max-width: 760px) {
+		.columns, .columns:has(> :global(.toc)) { grid-template-columns: minmax(0, 1fr); }
+		.side { display: none; }
+		article { padding-top: 28px; }
+	}
+</style>

@@ -1,0 +1,103 @@
+---
+import { dictionaries, type Locale } from "../i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+	locale: Locale;
+}
+const t = dictionaries[Astro.props.locale].appearance;
+const modes = [
+	["light dark", t.system],
+	["light", t.light],
+	["dark", t.dark],
+] as const;
+---
+
+<button class="toggle" type="button" popovertarget="appearance" aria-label={t.title}><Icon name="sliders" /></button>
+
+<form class="panel" id="appearance" popover aria-label={t.title}>
+	<fieldset>
+		<legend>{t.mode}</legend>
+		<div class="modes">
+			{
+				modes.map(([value, label]) => (
+					<label>
+						<input class="visually-hidden" type="radio" name="color-scheme" value={value} checked={value === "light dark"} />
+						<span>{label}</span>
+					</label>
+				))
+			}
+		</div>
+	</fieldset>
+	<fieldset>
+		<legend>{t.theme}</legend>
+		<div class="themes">
+			{
+				Object.entries(t.themes).map(([value, label]) => (
+					<label>
+						<input class="visually-hidden" type="radio" name="theme" value={value} checked={value === "brayer"} />
+						<span>
+							<i class={`swatch ${value}`} />
+							{label}
+						</span>
+					</label>
+				))
+			}
+		</div>
+	</fieldset>
+</form>
+
+<style>
+	.toggle {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		color: var(--text-soft);
+
+		&:hover { background: var(--bg-soft); color: var(--text); }
+	}
+	.panel {
+		position: fixed;
+		inset: calc(var(--header) + 6px) max(var(--gutter), (100vw - var(--page)) / 2) auto auto;
+		width: min(300px, 100vw - 2 * var(--gutter));
+		margin: 0;
+		padding: 16px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--bg);
+		color: var(--text);
+		box-shadow: var(--shadow);
+	}
+	fieldset { min-width: 0; border: 0; }
+	fieldset + fieldset { margin-top: 16px; }
+	legend { margin-bottom: 8px; padding: 0; color: var(--text-soft); font-size: 0.8125rem; }
+	label { position: relative; display: block; cursor: pointer; }
+	label span {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: 38px;
+		padding: 6px 8px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		font-size: 0.875rem;
+		line-height: 1.2;
+	}
+	label:hover span { background: var(--bg-soft); }
+	input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 500; }
+	input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.modes { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; }
+	.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+	.themes span { justify-content: flex-start; padding-left: 10px; }
+	.swatch { width: 14px; height: 14px; border-radius: 50%; }
+	.brayer { background: #2f62f0; }
+	.graphite { background: light-dark(#171717, #f0f0f0); }
+	.ember { background: #d1541b; }
+	.violet { background: #7446e8; }
+</style>

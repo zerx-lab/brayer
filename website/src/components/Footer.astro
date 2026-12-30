@@ -1,0 +1,83 @@
+---
+import { dictionaries, href, type Locale, localeKeys, locales } from "../i18n";
+import { docs } from "../lib/docs";
+import { framework, repository, upstream } from "../lib/links";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+	locale: Locale;
+}
+const { locale } = Astro.props;
+const t = dictionaries[locale];
+const columns: { title: string; links: { label: string; href: string; lang?: string }[] }[] = [
+	{
+		title: t.site.docs,
+		links: (await docs(locale)).map(doc => ({ label: doc.data.title, href: href(locale, doc.path) })),
+	},
+	{
+		title: t.footer.project,
+		links: [
+			{ label: t.site.components, href: href(locale, "components") },
+			{ label: t.footer.source, href: repository },
+			{ label: t.footer.issues, href: `${repository}/issues` },
+			{ label: t.footer.framework, href: framework },
+			{ label: t.footer.upstream, href: upstream },
+		],
+	},
+	{
+		title: t.site.language,
+		links: localeKeys.map(key => ({ label: locales[key].label, href: href(key), lang: locales[key].lang })),
+	},
+];
+---
+
+<footer class="footer">
+	<div class="wrap columns">
+		<div class="about">
+			<p class="name">Brayer</p>
+			<p>{t.site.tagline}</p>
+			<p><a href={`${repository}/blob/main/LICENSE`}>{t.footer.license}</a></p>
+		</div>
+		{
+			columns.map(column => (
+				<div>
+					<p class="name">{column.title}</p>
+					<ul role="list">
+						{column.links.map(link => (
+							<li>
+								<a href={link.href} lang={link.lang} hreflang={link.lang}>
+									{link.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+</footer>
+<template id="copy-template"><CopyButton label="" target="" /></template>
+
+<style>
+	.footer {
+		margin-top: clamp(64px, 10vw, 120px);
+		border-top: 1px solid var(--line);
+		background: var(--bg-soft);
+		color: var(--text-soft);
+		font-size: 0.9375rem;
+	}
+	.columns {
+		display: grid;
+		grid-template-columns: 1.6fr repeat(3, 1fr);
+		gap: 32px;
+		padding-block: 48px;
+	}
+	.name { margin-bottom: 8px; color: var(--text); font-weight: 600; }
+	a { display: inline-block; padding-block: 4px; text-decoration: none; }
+	a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+	@media (max-width: 760px) {
+		.columns { grid-template-columns: 1fr 1fr; }
+		.about { grid-column: 1 / -1; }
+	}
+</style>

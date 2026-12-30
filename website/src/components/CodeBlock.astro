@@ -1,0 +1,26 @@
+---
+import { Code } from "astro:components";
+import { dictionaries, type Locale } from "../i18n";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+	locale: Locale;
+	/** Unique on the page. */
+	id: string;
+	code: string;
+	lang: "rust" | "css" | "sh" | "txt";
+}
+const { locale, id, code, lang } = Astro.props;
+---
+
+<div class="code">
+	<CopyButton label={dictionaries[locale].site.copy} target={id} />
+	<div id={id}>
+		<Code
+			code={code}
+			lang={lang}
+			themes={{ light: "github-light-default", dark: "github-dark-default" }}
+			defaultColor="light-dark()"
+		/>
+	</div>
+</div>

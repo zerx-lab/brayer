@@ -1,0 +1,49 @@
+---
+import { dictionaries, href, type Locale, localeRoutes } from "../../../i18n";
+import Section from "../../../layouts/Section.astro";
+import { docs } from "../../../lib/docs";
+import { docsNav } from "../../../lib/nav";
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+	locale: Locale;
+}
+const { locale } = Astro.props;
+const t = dictionaries[locale];
+---
+
+<Section
+	locale={locale}
+	path="docs"
+	title={`${t.docs.heading} | Brayer`}
+	description={t.docs.description}
+	heading={t.docs.heading}
+	lead={t.docs.lead}
+	section={await docsNav(locale, "docs")}
+	sectionLabel={t.docs.nav}
+	crumbs={[{ label: t.site.docs, path: "docs" }]}
+>
+	<ol>
+		{
+			(await docs(locale)).map(doc => (
+				<li>
+					<h2>
+						<a href={href(locale, doc.path)}>{doc.data.title}</a>
+					</h2>
+					<p>{doc.data.description}</p>
+				</li>
+			))
+		}
+	</ol>
+</Section>
+
+<style>
+	ol { list-style: none; border-top: 1px solid var(--line); }
+	li { position: relative; padding-block: 20px; border-bottom: 1px solid var(--line); }
+	h2 { font-size: 1.125rem; font-weight: 600; }
+	h2 a { text-decoration: none; }
+	h2 a::after { content: ""; position: absolute; inset: 0; }
+	li:hover h2 { color: var(--accent-text); }
+	p { max-width: 44em; margin-top: 4px; color: var(--text-soft); }
+</style>

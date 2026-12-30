@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+	/** A name scripts/shots.ts renders. */
+	name: string;
+	alt: string;
+	sizes: string;
+	widths: number[];
+	/**
+	 * Already in view when the page opens. Loads both modes at once: which one
+	 * shows is not known here, and the browser raises the visible one itself.
+	 */
+	eager?: boolean;
+	/** Shows this version whatever the page's mode. */
+	mode?: "light" | "dark";
+	class?: string;
+}
+const { name, alt, sizes, widths, eager = false, mode: only, class: className } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.webp", { eager: true });
+const shots = (only ? [only] : (["light", "dark"] as const)).map(mode => {
+	const file = files[`../assets/shots/${name}-${mode}.webp`];
+	if (!file) throw new Error(`no screenshot "${name}": add it to scripts/shots.ts and run \`bun run shots\``);
+	return { mode, src: file.default };
+});
+---
+
+{
+	shots.map(({ mode, src }) => (
+		<Image
+			src={src}
+			alt={alt}
+			sizes={sizes}
+			widths={widths}
+			quality={82}
+			loading={eager ? "eager" : "lazy"}
+			class:list={[!only && `only-${mode}`, className]}
+		/>
+	))
+}

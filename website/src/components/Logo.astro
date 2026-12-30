@@ -1,0 +1,12 @@
+---
+import logo from "../../../assets/logo/logo.svg?raw";
+
+// The repository's logo in the theme's colors.
+const svg = logo
+	.replace(/<title>.*?<\/title>/, "")
+	.replace("<svg", '<svg height="28" width="101" aria-hidden="true"')
+	.replaceAll("#14161c", "currentColor")
+	.replaceAll("#2f62f0", "var(--accent)");
+---
+
+<Fragment set:html={svg} />

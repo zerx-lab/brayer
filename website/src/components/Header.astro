@@ -1,0 +1,200 @@
+---
+import { dictionaries, href, type Locale, localeKeys, locales } from "../i18n";
+import { repository } from "../lib/links";
+import type { NavGroup } from "../lib/nav";
+import Appearance from "./Appearance.astro";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import SectionNav from "./SectionNav.astro";
+
+interface Props {
+	locale: Locale;
+	path: string;
+	section: NavGroup[];
+}
+const { locale, path, section } = Astro.props;
+const t = dictionaries[locale];
+const links = [
+	{ label: t.site.docs, path: "docs" },
+	{ label: t.site.components, path: "components" },
+].map(link => ({
+	label: link.label,
+	href: href(locale, link.path),
+	current: path === link.path ? ("page" as const) : path.startsWith(`${link.path}/`) ? ("true" as const) : undefined,
+}));
+const others = localeKeys.filter(key => key !== locale);
+---
+
+<header class="header">
+	<div class="wrap bar">
+		<button class="icon-button menu" id="drawer-open" type="button" aria-label={t.site.menu} aria-expanded="false" aria-controls="drawer">
+			<Icon name="menu" />
+		</button>
+		<a class="logo" href={href(locale)} aria-label="Brayer"><Logo /></a>
+		<nav class="links" aria-label={t.site.mainNav}>
+			{links.map(link => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+			<a href={`${href(locale)}#demo`}>{t.site.demo}</a>
+			<a href={repository}>GitHub</a>
+		</nav>
+		<div class="tools">
+			{
+				others.map(key => (
+					<a class="language" href={href(key, path)} hreflang={locales[key].lang} lang={locales[key].lang}>
+						{locales[key].label}
+					</a>
+				))
+			}
+			<Appearance locale={locale} />
+		</div>
+	</div>
+</header>
+
+<dialog class="drawer" id="drawer" aria-label={t.site.menu}>
+	<div class="scroller">
+		<div class="sheet">
+			<div class="sheet-head">
+				<Logo />
+				<button class="icon-button" id="drawer-close" type="button" aria-label={t.site.closeMenu} autofocus>
+					<Icon name="close" />
+				</button>
+			</div>
+			<nav class="sheet-links" aria-label={t.site.mainNav}>
+				{links.map(link => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+				<a href={`${href(locale)}#demo`}>{t.site.demo}</a>
+				<a href={repository}>GitHub</a>
+			</nav>
+			{section.length > 0 && <SectionNav groups={section} label={path.startsWith("components") ? t.site.components : t.docs.nav} />}
+		</div>
+	</div>
+</dialog>
+
+<script>
+	import "../scripts/drawer";
+</script>
+
+<style>
+	.header {
+		position: sticky;
+		z-index: 10;
+		top: 0;
+		border-bottom: 1px solid var(--line);
+		background: color-mix(in srgb, var(--bg) 88%, transparent);
+		backdrop-filter: blur(14px);
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		height: var(--header);
+	}
+	.logo { display: flex; align-items: center; min-height: 44px; color: var(--text); }
+	.links {
+		display: flex;
+		gap: 4px;
+		margin-left: 16px;
+
+		a {
+			padding: 8px 12px;
+			border-radius: 7px;
+			color: var(--text-soft);
+			font-size: 0.9375rem;
+			text-decoration: none;
+		}
+		a:hover { color: var(--text); background: var(--bg-soft); }
+		a[aria-current] { color: var(--text); font-weight: 500; }
+	}
+	.tools { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+	.language {
+		padding: 8px 10px;
+		border-radius: 7px;
+		color: var(--text-soft);
+		font-size: 0.9375rem;
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover { color: var(--text); background: var(--bg-soft); }
+	}
+	.icon-button {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+
+		&:hover { background: var(--bg-soft); }
+	}
+	.menu { display: none; margin-left: -10px; }
+
+	@media (max-width: 760px) {
+		.menu { display: grid; }
+		.links { display: none; }
+	}
+
+	/* The menu on small screens: a sheet the finger can swipe away. */
+	.drawer {
+		--sheet: min(20em, 80dvw, 100dvw - 24px);
+		--dim: 0;
+		inset: 0;
+		width: auto;
+		height: auto;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		overflow: visible;
+		background: transparent;
+		color: var(--text);
+	}
+	.drawer::backdrop { background: #000; opacity: calc(var(--dim) / 2); }
+	.scroller {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--sheet) 100%;
+		overflow-x: scroll;
+		overscroll-behavior: none;
+		scrollbar-width: none;
+		scroll-snap-type: x mandatory;
+
+		&::after { content: ""; scroll-snap-align: end; scroll-initial-target: nearest; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.scroller { scroll-behavior: smooth; }
+	}
+	.sheet {
+		height: 100svh;
+		padding: 8px 20px 32px;
+		overflow-y: auto;
+		background: var(--bg);
+		scroll-snap-align: start;
+	}
+	.sheet-head { display: flex; align-items: center; justify-content: space-between; min-height: 52px; margin-right: -10px; }
+	.sheet-links {
+		display: grid;
+		margin: 8px 0 24px;
+
+		a { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; text-decoration: none; }
+		a[aria-current] { color: var(--accent-text); font-weight: 500; }
+	}
+	@supports (animation-timeline: scroll()) {
+		.drawer { timeline-scope: --drawer; animation: dim linear both; }
+		/* A rule of its own: the minifier folds it into the shorthand, which browsers reject. */
+		dialog.drawer { animation-timeline: --drawer; }
+		.scroller { scroll-timeline: --drawer x; }
+	}
+	@supports not (animation-timeline: scroll()) {
+		.drawer { --dim: 1; }
+	}
+	@property --dim {
+		syntax: "<number>";
+		inherits: true;
+		initial-value: 0;
+	}
+	@keyframes dim {
+		0% { --dim: 1; }
+		100% { --dim: 0; }
+	}
+</style>

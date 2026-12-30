@@ -1,0 +1,43 @@
+---
+import type { NavGroup } from "../lib/nav";
+
+interface Props {
+	groups: NavGroup[];
+	label: string;
+}
+const { groups, label } = Astro.props;
+---
+
+<nav class="section-nav" aria-label={label}>
+	{
+		groups.map(group => (
+			<div>
+				<p class="title">{group.title}</p>
+				<ul role="list">
+					{group.items.map(item => (
+						<li>
+							<a href={item.href} aria-current={item.current ? "page" : undefined}>
+								{item.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		))
+	}
+</nav>
+
+<style>
+	.section-nav { display: grid; gap: 22px; font-size: 0.9375rem; }
+	.title { margin-bottom: 6px; font-weight: 600; }
+	a {
+		display: block;
+		padding: 6px 12px;
+		border-left: 1px solid var(--line);
+		color: var(--text-soft);
+		text-decoration: none;
+
+		&:hover { color: var(--text); border-color: var(--line-strong); }
+		&[aria-current] { border-color: var(--accent); color: var(--accent-text); font-weight: 500; }
+	}
+</style>

@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+	label: string;
+	/** Id of the element whose text is copied. */
+	target: string;
+}
+const { label, target } = Astro.props;
+---
+
+<div class="copy">
+	<button class="copy-button" type="button" aria-label={label} {...{ command: "--copy", commandfor: target }}>
+		<Icon name="copy" class="idle" />
+		<Icon name="check" class="done" />
+	</button>
+	<span class="copy-tip" role="status"></span>
+</div>

@@ -1,0 +1,274 @@
+---
+import { readFileSync } from "node:fs";
+import CodeBlock from "../../components/CodeBlock.astro";
+import LiveDemo from "../../components/LiveDemo.astro";
+import Shot from "../../components/Shot.astro";
+import { dictionaries, href, type Locale, localeRoutes } from "../../i18n";
+import { componentText } from "../../i18n/components";
+import Base from "../../layouts/Base.astro";
+import { components } from "../../lib/gallery";
+import { framework, repository, upstream } from "../../lib/links";
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+	locale: Locale;
+}
+const { locale } = Astro.props;
+const t = dictionaries[locale].home;
+
+// The code is the hello example's own, so it always is what the picture shows.
+const hello = readFileSync("../examples/hello/src/main.rs", "utf8");
+const from = hello.indexOf("\tui!(retain");
+const to = hello.indexOf("\tOk(Hello");
+if (from < 0 || to < from) throw new Error("the hello example no longer has the excerpt the home page shows");
+const counter = hello
+	.slice(from, to)
+	.trimEnd()
+	.replace(/^\t/gm, "");
+
+const css = `.card {
+	background: var(--bg-4);
+	transition: background 0.2s;
+
+	&:hover { background: var(--bg-5); }
+	&:has(input:checked) {
+		outline: 2px solid var(--accent);
+	}
+}`;
+const script = readFileSync("../examples/hello/goldens/counter.txt", "utf8").trimEnd();
+
+const backends = [
+	{ platform: "macOS, iOS", api: ["Metal"] },
+	{ platform: "Windows", api: ["Direct3D 11", "Vulkan", "OpenGL"] },
+	{ platform: "Linux, Android", api: ["Vulkan", "OpenGL"] },
+	{ platform: "Web", api: ["WebGPU"] },
+];
+const separator = locale === "zh" ? "、" : ", ";
+
+const schema = [
+	{ "@type": "WebSite", name: "Brayer", description: t.description },
+	{
+		"@type": "SoftwareSourceCode",
+		name: "Brayer",
+		description: t.description,
+		codeRepository: repository,
+		programmingLanguage: "Rust",
+		license: "https://opensource.org/license/mit",
+		isBasedOn: upstream,
+		author: { "@type": "Organization", name: "zerx-lab", url: "https://github.com/zerx-lab" },
+	},
+];
+---
+
+<Base locale={locale} path="" title={t.title} description={t.description} schema={schema}>
+	<section class="hero wrap">
+		<div class="pitch">
+			<h1>{t.heading}</h1>
+			<p class="lead">{t.lead}</p>
+			<div class="actions">
+				<a class="button primary" href={href(locale, "docs/getting-started")}>{t.start}</a>
+				<a class="button" href={href(locale, "components")}>{t.browse}</a>
+			</div>
+			<p class="platforms">macOS · Windows · Linux · Web · iOS · Android</p>
+		</div>
+		<div class="sample">
+			<CodeBlock locale={locale} id="counter" code={counter} lang="rust" />
+			<div class="window">
+				<Shot name="counter" alt={t.counterAlt} eager sizes="240px" widths={[240, 480]} />
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap band" id="demo">
+		<div class="intro">
+			<h2>{t.demoHeading}</h2>
+			<p>{t.demoLead}</p>
+		</div>
+		<LiveDemo locale={locale} page="stocks" title="Stocks" alt={t.demoAlt} phoneShot="stocks-phone" />
+	</section>
+
+	<section class="wrap band">
+		<h2>{t.featuresHeading}</h2>
+		<div class="features">
+			<div class="feature">
+				<div>
+					<h3>{t.cssHeading}</h3>
+					<p>{t.cssText}</p>
+					<a class="more" href={href(locale, "docs/styling")}>{t.cssLink}</a>
+				</div>
+				<CodeBlock locale={locale} id="css" code={css} lang="css" />
+			</div>
+			<div class="feature">
+				<div>
+					<h3>{t.testHeading}</h3>
+					<p>{t.testText}</p>
+					<a class="more" href={href(locale, "docs/testing")}>{t.testLink}</a>
+				</div>
+				<CodeBlock locale={locale} id="script" code={script} lang="txt" />
+			</div>
+			<div class="feature wide">
+				<div>
+					<h3>{t.themeHeading}</h3>
+					<p>{t.themeText}</p>
+					<a class="more" href={href(locale, "docs/styling")}>{t.themeLink}</a>
+				</div>
+				<div class="halves">
+					{
+						(["light", "dark"] as const).map(mode => (
+							<Shot name="button" mode={mode} alt="" class="half" sizes="(max-width: 960px) 44vw, 360px" widths={[360, 720]} />
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap band split">
+		<div class="intro">
+			<h2>{t.componentsHeading(components.length)}</h2>
+			<p>{t.componentsText}</p>
+			<a class="more" href={href(locale, "components")}>{t.browse}</a>
+		</div>
+		<ul class="chips" role="list">
+			{
+				components.map(component => (
+					<li>
+						<a href={href(locale, `components/${component.id}`)}>{componentText(locale, component).title}</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="wrap band split">
+		<div class="intro">
+			<h2>{t.platformsHeading}</h2>
+			<a class="more" href={href(locale, "docs/platforms")}>{t.platformsLink}</a>
+		</div>
+		<table>
+			<thead>
+				<tr><th scope="col">{t.platform}</th><th scope="col">{t.backend}</th></tr>
+			</thead>
+			<tbody>
+				{
+					backends.map(({ platform, api }) => (
+						<tr>
+							<th scope="row">{platform.replaceAll(", ", separator)}</th>
+							<td>{api.length > 1 ? `${api.slice(0, -1).join(separator)} ${t.or} ${api.at(-1)}` : api[0]}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</section>
+
+	<section class="wrap band split">
+		<div class="intro">
+			<h2>{t.startHeading}</h2>
+			<p>{t.startText}</p>
+			<a class="more" href={href(locale, "docs/getting-started")}>{t.startLink}</a>
+		</div>
+		<CodeBlock
+			locale={locale}
+			id="start"
+			code={`git clone ${repository}.git && cd brayer\ncargo run -p hello`}
+			lang="sh"
+		/>
+	</section>
+
+	<section class="wrap band origin">
+		<h2>{t.originHeading}</h2>
+		<p>{t.originText}</p>
+		<p>
+			<a class="more" href={upstream}>StencilKit</a>
+			<a class="more" href={framework}>zerx-lab/tern</a>
+		</p>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+		gap: clamp(32px, 5vw, 72px);
+		align-items: center;
+		padding-block: clamp(40px, 7vw, 88px) clamp(48px, 7vw, 80px);
+	}
+	h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.035em; }
+	:lang(zh-Hans) h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem); line-height: 1.25; letter-spacing: 0; }
+	.lead { max-width: 30em; margin-top: 20px; color: var(--text-soft); font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); line-height: 1.55; }
+	.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+	.platforms { margin-top: 28px; color: var(--text-soft); font-size: 0.9375rem; }
+
+	/* The code, and over its lower corner the window it opens. */
+	.sample { position: relative; min-width: 0; padding-bottom: 128px; }
+	.window {
+		position: absolute;
+		right: -8px;
+		bottom: 0;
+		width: 240px;
+		overflow: hidden;
+		border: 1px solid var(--line-strong);
+		border-radius: 10px;
+		box-shadow: var(--shadow);
+	}
+
+	.band { margin-top: clamp(72px, 10vw, 128px); }
+	h2 { font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem); font-weight: 620; }
+	.intro p { max-width: 38em; margin-top: 12px; color: var(--text-soft); }
+	.intro .more { display: inline-block; margin-top: 16px; }
+	.intro + :global(.demo) { margin-top: 28px; }
+
+	.features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+	.feature {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 24px;
+		min-width: 0;
+		padding: clamp(20px, 2.6vw, 32px);
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		background: var(--bg-soft);
+
+		p { margin-top: 8px; color: var(--text-soft); }
+		.more { display: inline-block; margin-top: 14px; }
+	}
+	h3 { font-size: 1.25rem; font-weight: 600; }
+	.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
+	.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+	.halves :global(.half) { border: 1px solid var(--line); border-radius: 8px; }
+
+	.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 28px clamp(32px, 6vw, 80px); align-items: start; }
+	.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+	.chips a {
+		display: block;
+		padding: 7px 14px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		font-size: 0.9375rem;
+		text-decoration: none;
+
+		&:hover { border-color: var(--accent); color: var(--accent-text); }
+	}
+
+	table { width: 100%; border-collapse: collapse; }
+	:is(th, td) { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+	thead th { color: var(--text-soft); font-size: 0.875rem; font-weight: 400; }
+	tbody th { font-weight: 550; }
+
+	.origin { max-width: calc(var(--page) + 2 * var(--gutter)); }
+	.origin p { max-width: 44em; margin-top: 12px; color: var(--text-soft); }
+	.origin .more + .more { margin-left: 20px; }
+
+	@media (max-width: 960px) {
+		.hero { grid-template-columns: minmax(0, 1fr); }
+		.split, .wide { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 680px) {
+		.features { grid-template-columns: minmax(0, 1fr); }
+		.window { width: 190px; right: 0; }
+		.sample { padding-bottom: 96px; }
+	}
+</style>

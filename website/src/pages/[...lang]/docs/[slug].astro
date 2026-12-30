@@ -1,0 +1,81 @@
+---
+import { render } from "astro:content";
+import { dictionaries, href, localeRoutes, locales } from "../../../i18n";
+import Section from "../../../layouts/Section.astro";
+import { docs } from "../../../lib/docs";
+import { repository } from "../../../lib/links";
+import { docsNav } from "../../../lib/nav";
+
+export async function getStaticPaths() {
+	const routes = localeRoutes().map(async ({ params, props: { locale } }) => {
+		const guides = await docs(locale);
+		return guides.map((doc, i) => ({
+			params: { ...params, slug: doc.path.slice("docs/".length) },
+			props: { locale, doc, previous: guides[i - 1], next: guides[i + 1] },
+		}));
+	});
+	return (await Promise.all(routes)).flat();
+}
+
+const { locale, doc, previous, next } = Astro.props;
+const t = dictionaries[locale];
+const { Content, headings } = await render(doc);
+const toc = headings.filter(heading => heading.depth === 2);
+---
+
+<Section
+	locale={locale}
+	path={doc.path}
+	type="article"
+	title={`${doc.data.title} | Brayer`}
+	description={doc.data.description}
+	heading={doc.data.title}
+	lead={doc.data.description}
+	section={await docsNav(locale, doc.path)}
+	sectionLabel={t.docs.nav}
+	crumbs={[{ label: t.site.docs, path: "docs" }, { label: doc.data.title, path: doc.path }]}
+	schema={[
+		{
+			"@type": "TechArticle",
+			headline: doc.data.title,
+			description: doc.data.description,
+			about: { "@type": "SoftwareSourceCode", name: "Brayer", codeRepository: repository },
+			author: { "@type": "Organization", name: "zerx-lab", url: "https://github.com/zerx-lab" },
+		},
+	]}
+>
+	<div class="prose"><Content /></div>
+	<p class="edit">
+		<a class="more" href={`${repository}/edit/main/website/src/content/docs/${doc.id}.md`}>{t.docs.edit}</a>
+	</p>
+	<div class="pages">
+		{previous && <a href={href(locale, previous.path)} rel="prev"><span>{t.docs.previous}</span>{previous.data.title}</a>}
+		{next && <a class="next" href={href(locale, next.path)} rel="next"><span>{t.docs.next}</span>{next.data.title}</a>}
+	</div>
+	<nav slot="aside" class="toc" aria-labelledby="toc" lang={locales[locale].lang}>
+		<p id="toc">{t.docs.onThisPage}</p>
+		<ul role="list">
+			{toc.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+		</ul>
+	</nav>
+</Section>
+
+<style>
+	.edit { margin-top: 48px; font-size: 0.9375rem; }
+	.pages { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+	.pages a {
+		padding: 14px 18px;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		font-weight: 500;
+		text-decoration: none;
+
+		&:hover { border-color: var(--accent); }
+	}
+	.pages span { display: block; color: var(--text-soft); font-size: 0.8125rem; font-weight: 400; }
+	.pages .next { grid-column: 2; text-align: right; }
+	.toc { position: sticky; top: var(--header); padding-top: 48px; font-size: 0.875rem; }
+	.toc p { margin-bottom: 8px; font-weight: 600; }
+	.toc a { display: block; padding-block: 4px; color: var(--text-soft); text-decoration: none; }
+	.toc a:hover { color: var(--text); }
+</style>

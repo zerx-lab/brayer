@@ -1,0 +1,30 @@
+---
+import { dictionaries, href, localeKeys, locales } from "../i18n";
+import Base from "../layouts/Base.astro";
+
+// One page answers for every language: a static host serves the same file.
+const texts = localeKeys.map(locale => ({ locale, ...dictionaries[locale].notFound }));
+---
+
+<Base locale="en" path="" title={`${texts[0]?.title} | Brayer`} description={texts[0]?.text ?? ""} noindex>
+	<div class="wrap page">
+		{
+			texts.map(({ locale, title, text, home }, i) => (
+				<section lang={locales[locale].lang}>
+					{i === 0 ? <h1>{title}</h1> : <h2>{title}</h2>}
+					<p>{text}</p>
+					<a class="button" href={href(locale)}>
+						{home}
+					</a>
+				</section>
+			))
+		}
+	</div>
+</Base>
+
+<style>
+	.page { display: grid; gap: 56px; padding-block: clamp(64px, 12vw, 140px) 0; }
+	h1 { font-size: 2.25rem; }
+	h2 { font-size: 1.5rem; }
+	p { margin: 10px 0 20px; color: var(--text-soft); }
+</style>

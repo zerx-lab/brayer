@@ -34,6 +34,10 @@
 		{
 			"branch": "perf/keep-translated-msl",
 			"pr": 1828
+		},
+		{
+			"branch": "keep/vendored-path-deps",
+			"keep": "Cargo ignores [patch.crates-io] of a dependency's workspace, so Brayer apps would build android-activity, khronos-egl, tree-sitter and x11rb without their fixes. Path dependencies are followed."
 		}
 	]
 }

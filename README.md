@@ -7,67 +7,67 @@
   </picture>
 </h1>
 
-**纯 Rust 的原生 UI 框架**
+**Native UI framework for Rust**
 
-用 DOM 和 CSS 写界面，由 GPU 直接渲染，不内嵌浏览器。
+Write interfaces with a DOM and CSS, drawn straight by the GPU. No embedded browser.
 
-[官网与文档](https://brayer.pages.dev)
+[Website and docs](https://brayer.pages.dev) · [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f62f0)](LICENSE)
 [![Rust: nightly](https://img.shields.io/badge/rust-nightly-2f62f0)](rust-toolchain.toml)
 
 </div>
 
-## 特性
+## Features
 
-- **熟悉的写法**：类似 JSX 的 `ui!` 宏描述结构，标准 CSS 描述样式。
-- **GPU 渲染**：按平台使用 Metal、Direct3D 11、Vulkan、OpenGL 或 WebGPU。
-- **自带组件与主题**：按钮、表单、菜单、对话框、表格等，明暗主题跟随系统。
-- **无窗口测试**：用脚本模拟操作、检查状态、输出截图，不需要显示器。
-- **单一依赖**：应用只需依赖 `brayer` 一个 crate。
+- **Familiar to write**: a JSX-like `ui!` macro for structure, standard CSS for style.
+- **Drawn by the GPU**: Metal, Direct3D 11, Vulkan, OpenGL or WebGPU, depending on the platform.
+- **Components and themes included**: buttons, forms, menus, dialogs, tables and more, in light and dark themes that follow the system.
+- **Tests without a window**: scripts drive the app, check its state and take screenshots. No display needed.
+- **One dependency**: your app depends only on the `brayer` crate.
 
-## 快速开始
+## Quick start
 
-需要 [rustup](https://rustup.rs)。在自己的项目里使用，不用克隆本仓库，在 `Cargo.toml` 里加上：
+You need [rustup](https://rustup.rs). There is no need to clone this repository; add Brayer to your project's `Cargo.toml`:
 
 ```toml
 [dependencies]
 brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.1" }
 ```
 
-再把这个版本的 [`rust-toolchain.toml`](https://github.com/zerx-lab/brayer/blob/release/rust-toolchain.toml) 和 [`.cargo/config.toml`](https://github.com/zerx-lab/brayer/blob/release/.cargo/config.toml) 复制到项目里的相同位置，所需的 nightly 会自动安装。更新时改 `tag`，各版本的改动见 [Releases](https://github.com/zerx-lab/brayer/releases)。
+Then copy that version's [`rust-toolchain.toml`](https://github.com/zerx-lab/brayer/blob/release/rust-toolchain.toml) and [`.cargo/config.toml`](https://github.com/zerx-lab/brayer/blob/release/.cargo/config.toml) to the same paths in your project. The right nightly installs itself. To update, change `tag`; [Releases](https://github.com/zerx-lab/brayer/releases) lists what changed in each version.
 
-第一个窗口的完整代码见[文档](https://brayer.pages.dev/zh/docs/)。
+The [docs](https://brayer.pages.dev/docs/) have the full code for a first window.
 
-用 AI 写代码时，先安装 Brayer skill，里面有开发规则、文档和组件代码，[随版本更新](https://brayer.pages.dev/zh/docs/ai/)：
+If you write code with AI, install the Brayer skill first. It contains the development rules, the docs and the component code, and is [updated with each version](https://brayer.pages.dev/docs/ai/):
 
 ```sh
 npx skills add zerx-lab/brayer --skill brayer
 ```
 
-在本仓库里运行示例：
+To run the example in this repository:
 
 ```sh
-cargo run -p hello           # 打开示例窗口
-cargo run -p hello -- shot   # 无窗口渲染，截图输出到 target/shots
+cargo run -p hello           # open the example window
+cargo run -p hello -- shot   # render without a window, screenshots go to target/shots
 ```
 
-## 组件展示
+## Gallery
 
-[`examples/gallery`](examples/gallery) 是一个完整应用：实时刷新的行情页，加上 StencilKit 各组件的展示页。桌面、Web、iOS 和 Android 用的是同一套代码。
+[`examples/gallery`](examples/gallery) is a complete app: a trading screen that updates live, plus a page for each StencilKit component. Desktop, web, iOS and Android share the same code.
 
 ```sh
-cargo run -p gallery             # macOS、Windows、Linux
-bun run gallery web --run        # 构建并打开本地服务，浏览器需支持 WebGPU
-bun run gallery ios --run        # 装到 iPhone 模拟器，需要 Xcode
-bun run gallery android --run    # 装到已连接的设备或模拟器，需要 Android SDK、NDK、JDK 和 Python 3.11+
+cargo run -p gallery             # macOS, Windows, Linux
+bun run gallery web --run        # build and open on a local server; the browser needs WebGPU
+bun run gallery ios --run        # install on an iPhone simulator; needs Xcode
+bun run gallery android --run    # install on a connected device or emulator; needs the Android SDK, NDK, JDK and Python 3.11+
 ```
 
-不加 `--run` 只构建，产物在 `target/gallery`。在命令后加页面名可以直接打开该页，例如 `cargo run -p gallery -- button`；网页用 `#button`。
+Without `--run`, the `bun` commands only build; the output is in `target/gallery`. Add a page name to open that page directly, as in `cargo run -p gallery -- button`; on the web, use `#button`.
 
-## 示例
+## Example
 
-一个计数器的核心代码，完整版本见 [`examples/hello`](examples/hello/src/main.rs)：
+The core of a counter. The full version is in [`examples/hello`](examples/hello/src/main.rs):
 
 ```rust
 ui!(retain &mut doc, body =>
@@ -90,23 +90,23 @@ doc.on(add, EventKind::Click, move |doc, _| {
 });
 ```
 
-## 项目结构
+## Repository layout
 
-| 路径 | 内容 |
+| Path | Contents |
 | --- | --- |
-| [`crates/brayer`](crates/brayer) | 框架入口，应用唯一需要依赖的 crate |
-| [`crates/base`](crates/base) | 无样式组件：只管行为、焦点和无障碍，外观由应用的 CSS 决定 |
-| [`examples/hello`](examples/hello) | 最小示例应用 |
-| [`examples/gallery`](examples/gallery) | 组件展示应用 |
-| [`tools`](tools) | 框架版本同步、各端打包工具 |
-| [`website`](website) | 官网与文档 |
+| [`crates/brayer`](crates/brayer) | The framework's entry point and the only crate an app depends on |
+| [`crates/base`](crates/base) | Unstyled components: behavior, focus and accessibility only; your app's CSS decides how they look |
+| [`examples/hello`](examples/hello) | A minimal app |
+| [`examples/gallery`](examples/gallery) | The component gallery |
+| [`tools`](tools) | Scripts that sync the framework version and package apps for each platform |
+| [`website`](website) | The website and docs |
 
-## 与 StencilKit 的关系
+## Relationship to StencilKit
 
-Brayer 基于 Stencil Labs 的 [StencilKit](https://github.com/stencil-hq/tern)，由 zerx-lab 独立维护，不是 Stencil Labs 的官方项目。
+Brayer builds on [StencilKit](https://github.com/stencil-hq/tern) by Stencil Labs. zerx-lab maintains it independently; it is not an official Stencil Labs project.
 
-框架源码的改动放在 [`zerx-lab/tern`](https://github.com/zerx-lab/tern)，并以 PR 形式提交回上游。目前主要改进 macOS 上的启动速度和空闲内存占用。
+Changes to the framework's source live in [`zerx-lab/tern`](https://github.com/zerx-lab/tern) and are submitted upstream as pull requests. So far they mainly improve startup time and idle memory use on macOS.
 
-## 许可证
+## License
 
-[MIT](LICENSE)。发布应用时，请附上框架的 [第三方许可声明](https://github.com/zerx-lab/tern/blob/main/THIRD-PARTY-NOTICES.txt)。
+[MIT](LICENSE). When you ship an app, include the framework's [third-party notices](https://github.com/zerx-lab/tern/blob/main/THIRD-PARTY-NOTICES.txt).

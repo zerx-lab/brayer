@@ -39,6 +39,12 @@ brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.0" }
 
 第一个窗口的完整代码见[文档](https://brayer.pages.dev/zh/docs/)。
 
+用 AI 写代码时，先安装 Brayer skill，里面有开发规则、文档和组件代码，[随版本更新](https://brayer.pages.dev/zh/docs/ai/)：
+
+```sh
+npx skills add zerx-lab/brayer --skill brayer
+```
+
 在本仓库里运行示例：
 
 ```sh

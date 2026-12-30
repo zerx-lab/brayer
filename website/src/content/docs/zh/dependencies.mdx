@@ -39,7 +39,7 @@ Brayer 还没有发布到 crates.io，项目通过 Git 地址引用它，用 `ta
 
 1. 把 `Cargo.toml` 里的 `tag` 改成新版本，框架会跟着一起更新。
 2. 对照上面的 `rust-toolchain.toml` 和 `.cargo/config.toml`，有变化就一起改。
-3. 如果给 AI 编程工具用了 [Brayer 的规则](../ai/)，重新下载一次。
+3. 如果安装了[给 AI 用的 skill](../ai/)，重新安装一次：`npx skills add zerx-lab/brayer --skill brayer`。
 4. 运行 `cargo test`，确认应用仍然正常，再提交 `Cargo.toml` 和 `Cargo.lock`。
 
 新版本有问题时，把 `tag` 改回去就行。

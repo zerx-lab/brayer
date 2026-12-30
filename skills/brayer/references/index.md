@@ -1,0 +1,81 @@
+# Components
+
+## Finished components (`brayer::kit`)
+
+- [Color](components/color.md): The theme's color tokens
+- [Typography](components/type.md): Text styles and font families
+- [Icons](components/icons.md): The built-in icon set
+- [Button](components/button.md): Runs an action
+- [Menu](components/menu.md): Actions under a button or a menu bar
+- [Toolbar](components/toolbar.md): A title with its actions
+- [Keyboard](components/kbd.md): Shortcuts as keycaps
+- [Text field](components/text-field.md): One line of text
+- [Text area](components/text-area.md): Several lines, and a message composer
+- [Number field](components/number-field.md): A number in a range
+- [Checkbox](components/checkbox.md): On, off or mixed
+- [Switch](components/switch.md): Turns a setting on or off
+- [Segmented](components/segmented.md): One of a few choices
+- [Select](components/select.md): One of many choices
+- [Slider](components/slider.md): A value along a track
+- [Color well](components/color-well.md): Picks a color
+- [Form](components/form.md): Labeled rows with help and errors
+- [Table](components/table.md): Sortable rows, drawn as they scroll into view
+- [Data grid](components/grid.md): A spreadsheet of 100,000 rows
+- [Tree](components/tree.md): A filterable hierarchy
+- [JSON tree](components/json.md): A foldable JSON value
+- [Listbox](components/listbox.md): A keyboard-driven list with search
+- [Avatar](components/avatar.md): A person or a workspace
+- [Badge and chip](components/badge.md): Counts, labels and tones
+- [Meter](components/meter.md): A share of a whole
+- [Card stack](components/card-stack.md): Cards in depth
+- [Tabs](components/tabs.md): Switches between views
+- [Breadcrumbs](components/breadcrumbs.md): The path to a place
+- [Pager](components/pager.md): Moves through pages
+- [Navigation list](components/nav.md): Groups and rows of a sidebar
+- [Split](components/split.md): Panes with a draggable divider
+- [Dialog](components/dialog.md): Asks before going on
+- [Popover](components/popover.md): Content anchored to a control
+- [Toast](components/toast.md): A brief notice
+- [Empty state](components/empty.md): Nothing here yet, loading, or failed
+- [Status](components/status.md): State dots and a status bar
+
+## Unstyled components (`brayer::base`)
+
+- [Button](base/button.md): Runs an action
+- [Checkbox](base/checkbox.md): On, off or mixed
+- [Radio group](base/radio.md): One choice of several that all show
+- [Toggle](base/toggle.md): A button that stays pressed
+- [Toggle group](base/toggle-group.md): Toggles that share one choice or several
+- [Switch](base/switch.md): Turns a setting on or off
+- [Select](base/select.md): One choice from a list that opens
+- [Combobox](base/combobox.md): A choice found by typing
+- [Input](base/input.md): Text on one line
+- [Textarea](base/textarea.md): Text on several lines
+- [Number input](base/number-input.md): A number typed or stepped
+- [Code input](base/otp-input.md): A code of a few digits
+- [Calendar](base/calendar.md): A day of a month
+- [Date picker](base/date-picker.md): A calendar that opens from a button
+- [Time field](base/time-field.md): A time of day, part by part
+- [Color picker](base/color-picker.md): A color by area, hue or code
+- [Slider](base/slider.md): A number picked by dragging
+- [Editor](base/editor.md): Source code, behind the cargo feature editor
+- [Toast](base/toast.md): Messages that leave by themselves
+- [Dialog](base/dialog.md): Holds the page until it closes
+- [Alert dialog](base/alert-dialog.md): A dialog that wants an answer
+- [Sheet](base/sheet.md): A dialog on an edge of the window
+- [Popover](base/popover.md): Content anchored to its trigger
+- [Popup](base/popup.md): A bare surface beside any element
+- [Tooltip](base/tooltip.md): A few words about a control
+- [Hover card](base/hover-card.md): A preview of where something leads
+- [Accordion](base/accordion.md): Sections that open one at a time or together
+- [Collapsible](base/collapsible.md): Content that opens under its heading
+- [Tabs](base/tabs.md): Panels that take turns
+- [Pagination](base/pagination.md): Steps through numbered pages
+- [Link](base/link.md): Leads where the app decides
+- [Avatar](base/avatar.md): A picture, or initials without one
+- [Table](base/table.md): Rows under headers that sort
+- [Tree](base/tree.md): Items within items
+- [Progress](base/progress.md): How far along something is
+- [Resizable](base/resizable.md): Panels that share their room
+- [Grid layout](base/grid-layout.md): Tiles dragged and resized into place
+- [Nav stack](base/nav-stack.md): Pages over pages, with a way back

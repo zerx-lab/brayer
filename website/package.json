@@ -6,6 +6,7 @@
 		"gallery": "bun scripts/gallery.ts",
 		"shots": "bun scripts/shots.ts",
 		"rules": "bun scripts/rules.ts",
+		"skill": "bun scripts/skill.ts",
 		"dev": "astro dev",
 		"check": "astro check",
 		"build": "astro check && astro build",

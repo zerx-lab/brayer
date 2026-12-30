@@ -4,25 +4,37 @@ description: 给 Claude Code、Codex、Cursor 等 AI 编程工具用的 Brayer �
 order: 7
 ---
 
-AI 编程工具对 Brayer 了解很少，容易按写网页或其他 Rust 框架的习惯去猜。本页是一份规则，用来避免这些常见错误，可以作为文件放进你的项目。
+AI 编程工具对 Brayer 了解很少，容易按写网页或其他 Rust 框架的习惯去猜。Brayer skill 包含本页的规则、全部文档、每个组件的代码和支持的 CSS 列表（内容为英文）。它是项目里的一个文件夹，AI 不用打开官网就能读。
 
-## 把规则交给 AI
+## 安装 skill
 
-在项目根目录下载本页的 Markdown 版本：
+需要 Node.js。在项目根目录运行，并选择你用的 AI 工具：
 
 ```sh
-curl -fsSL https://brayer.pages.dev/zh/docs/ai.md -o brayer-rules.md
+npx skills add zerx-lab/brayer --skill brayer
 ```
 
-然后在 `AGENTS.md` 里加上这一行，Claude Code 则加到 `CLAUDE.md`：
+把新增的文件连同 `skills-lock.json` 一起提交，项目里的每个人就都用同一个版本。
 
-```md
-编写或审查使用 Brayer 的代码前，先读 brayer-rules.md。
+## 更新 skill
+
+每个 Brayer 版本都带有对应的 skill。更新到最新版：
+
+```sh
+npx skills update brayer
 ```
 
-每次修改 Brayer 的 `tag` 后重新下载，和 `tag` 的改动一起提交。
+skill 的版本应该和项目所用的 Brayer 一致。如果项目还在用旧版本，就安装那个 `tag` 的 skill，这里以 `v0.2.0` 为例。之后 `update` 不会再动它，要换回最新版，重新运行上面的安装命令。
 
-## 给 AI 读的文档
+```sh
+npx skills add zerx-lab/brayer@v0.2.0 --skill brayer
+```
+
+`skills` 本身不会自动更新。不过 skill 里要求 AI 先核对自己的版本和 `Cargo.toml` 里的 `tag`，不一致时安装对应的版本。所以改了 `tag` 之后，下一个在项目里工作的 AI 会把 skill 一起换过来。
+
+## 不安装 skill
+
+能打开网页的 AI 也可以直接读这些地址，内容相同：
 
 | 地址 | 内容 |
 | --- | --- |
@@ -33,7 +45,7 @@ curl -fsSL https://brayer.pages.dev/zh/docs/ai.md -o brayer-rules.md
 
 ## 通用规则
 
-- **版本要一致。** `brayer-rules.md` 开头写明了它对应的版本。如果和 `Cargo.toml` 里的 `tag` 不同，先告诉用户，再查项目所用版本的文档。
+- **版本要一致。** 这份规则只对应一个 Brayer 版本。如果 `Cargo.toml` 里的 `tag` 是另一个版本，用 `npx skills add zerx-lab/brayer@<tag> --skill brayer -y` 安装对应的 skill，重新读一遍，并告诉用户。那个版本没有 skill 时，以它的源码为准。
 - **先查，不要猜。** 使用组件前先读它的页面，那里的代码都能编译运行。其他 API 直接读 Cargo 下载的源码：运行 `cargo metadata --format-version 1`，`brayer` 和 `stencil-ui` 的 `manifest_path` 就是源码位置。
 - **只依赖 `brayer`。** 不要添加 `stencil-*` 的 crate，否则项目里会有两份框架，类型互不兼容。需要的内容都在 `brayer::ui`、`brayer::kit`、`brayer::base`、`brayer::theme`、`brayer::icons`、`brayer::window` 和 `brayer::harness` 里。不要修改 `~/.cargo` 下的文件。
 - **这不是网页。** 没有 JavaScript、npm 包、HTML 字符串，也没有 WebView。`ui!` 看起来像 JSX，但只创建一次元素，没有 hook、signal，也不会重新渲染。
@@ -55,7 +67,7 @@ curl -fsSL https://brayer.pages.dev/zh/docs/ai.md -o brayer-rules.md
 
 ## CSS 规则
 
-样式写在 `.css` 文件里，用 `sheet!` 加载。它在编译时检查文件，用了框架不支持的属性会编译失败。框架支持大部分 CSS，但不是全部，用到不常见的写法前先查 [`/css.md`](https://brayer.pages.dev/css.md)。常见的错误有：
+样式写在 `.css` 文件里，用 `sheet!` 加载。它在编译时检查文件，用了框架不支持的属性会编译失败。框架支持大部分 CSS，但不是全部，用到不常见的写法前先查[支持的 CSS 列表](https://brayer.pages.dev/css.md)。常见的错误有：
 
 | 不支持 | 改用 |
 | --- | --- |

@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
 // Publishes a release: `bun run release 0.2.0` sets the version, checks the
-// crates and the website, commits, tags `v0.2.0` and moves the `release`
-// branch to it. The website is built from that branch, so its guides always
-// describe the version they tell readers to install.
+// crates and the website, writes the skill for coding agents, commits, tags
+// `v0.2.0` and moves the `release` branch to it. The website is built from that
+// branch, so its guides always describe the version they tell readers to
+// install. `npx skills` reads skills/brayer from main or from a tag.
 
 import { resolve } from "node:path";
 import { $ } from "bun";
@@ -38,8 +39,11 @@ try {
 	await $`cargo update --workspace --offline`.quiet();
 	await $`cargo test --locked -p hello -p brayer-base -p brayer`;
 	await $`bun run build`.cwd(`${ROOT}/website`).quiet();
+	await $`bun run skill`.cwd(`${ROOT}/website`);
+	await $`git add --all skills`;
 } catch (error) {
-	await $`git restore .`;
+	await $`git restore --staged --worktree .`;
+	await $`git clean -fdq skills`;
 	fail(`Nothing was released: ${error}`);
 }
 

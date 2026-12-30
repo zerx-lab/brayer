@@ -4,25 +4,37 @@ description: Rules for Claude Code, Codex, Cursor and other coding agents that w
 order: 7
 ---
 
-Coding agents know little about Brayer and fill the gaps with habits from the browser or from other Rust frameworks. This page is a set of rules that prevents the usual mistakes. You can add it to your project as a file.
+Coding agents know little about Brayer and fill the gaps with habits from the browser or from other Rust frameworks. The Brayer skill gives them the rules on this page, all guides, the code of every component and the list of supported CSS. It is a folder in your project, so agents read it without opening this website.
 
-## Give the rules to your agent
+## Install the skill
 
-Download this page as Markdown into your project's root:
+You need Node.js. Run this in your project's root and choose your agents:
 
 ```sh
-curl -fsSL https://brayer.pages.dev/docs/ai.md -o brayer-rules.md
+npx skills add zerx-lab/brayer --skill brayer
 ```
 
-Then add this line to `AGENTS.md`, or to `CLAUDE.md` for Claude Code:
+Commit the files it adds, including `skills-lock.json`, so that everyone on the project has the same version.
 
-```md
-Read brayer-rules.md before you write or review code that uses Brayer.
+## Update the skill
+
+Every Brayer release comes with its own skill. This installs the newest one:
+
+```sh
+npx skills update brayer
 ```
 
-Run the download again whenever you change Brayer's `tag`, and commit the new file with it.
+The skill should describe the version your project uses. If you stay on an older Brayer, install the skill of that `tag`, here `v0.2.0`. `update` then leaves it alone. To go back to the newest one, run the install command above again.
 
-## Documentation for agents
+```sh
+npx skills add zerx-lab/brayer@v0.2.0 --skill brayer
+```
+
+`skills` does not update on its own. The skill does tell agents to compare its version with the `tag` in `Cargo.toml` and to install the matching one when they differ. So after you change the `tag`, the next agent that works on the project brings the skill along.
+
+## Without the skill
+
+Agents that can open web pages can read the same content here:
 
 | Address | Content |
 | --- | --- |
@@ -33,7 +45,7 @@ Run the download again whenever you change Brayer's `tag`, and commit the new fi
 
 ## General rules
 
-- **Match the version.** The top of `brayer-rules.md` names the version it describes. If the `tag` in `Cargo.toml` is a different one, say so and use the documentation of the project's version.
+- **Match the version.** These rules describe one version of Brayer. If the `tag` in `Cargo.toml` is a different one, install the skill of that version with `npx skills add zerx-lab/brayer@<tag> --skill brayer -y`, read it again and tell the user. If that version has no skill, work from its source.
 - **Look it up, don't guess.** Before using a component, read its page: the code there compiles and runs. For anything else, read the source Cargo has downloaded. `cargo metadata --format-version 1` gives its location as the `manifest_path` of `brayer` and of `stencil-ui`.
 - **Depend on `brayer` alone.** Never add a `stencil-*` crate: a second copy of the framework has types that do not match. Everything is under `brayer::ui`, `brayer::kit`, `brayer::base`, `brayer::theme`, `brayer::icons`, `brayer::window` and `brayer::harness`. Don't edit files under `~/.cargo`.
 - **This is not a web page.** There is no JavaScript, no npm package, no HTML string and no web view. `ui!` looks like JSX but creates its elements once: there are no hooks, no signals and no re-rendering.
@@ -55,7 +67,7 @@ Run the download again whenever you change Brayer's `tag`, and commit the new fi
 
 ## Rules for CSS
 
-Put styles in a `.css` file and load it with `sheet!`. It checks the file while compiling, so a property the framework does not support fails the build. The framework supports a large part of CSS, not all of it. Check [`/css.md`](https://brayer.pages.dev/css.md) before you use something unusual. These are the usual mistakes:
+Put styles in a `.css` file and load it with `sheet!`. It checks the file while compiling, so a property the framework does not support fails the build. The framework supports a large part of CSS, not all of it. Check the [list of supported CSS](https://brayer.pages.dev/css.md) before you use something unusual. These are the usual mistakes:
 
 | Not supported | Write instead |
 | --- | --- |

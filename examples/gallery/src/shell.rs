@@ -2,6 +2,7 @@
 //! with the page's name, the command palette and the theme choice.
 
 use brayer::{
+	base::{Toggle, ToggleChange},
 	icons::{AnyIcon, Icon},
 	kit::{
 		IconButton, Kbds, NavRow, Palette, PaletteHandle, PaletteRow, PaletteSource, Segmented,
@@ -19,6 +20,9 @@ struct Shell {
 	group:   NodeId,
 	title:   NodeId,
 	rows:    Vec<(&'static str, NodeId)>,
+	/// The kit's list of pages and Base's, and the buttons that show them.
+	lists:   [NodeId; 2],
+	tabs:    [NodeId; 2],
 	palette: PaletteHandle,
 	/// The theme the user pinned; `None` follows the system.
 	pinned:  Option<Theme>,
@@ -34,7 +38,7 @@ impl PaletteSource for Demos {
 		PAGES
 			.iter()
 			.map(|page| PaletteRow {
-				group: page.group.to_owned(),
+				group: page.section(),
 				icon: Some(page.icon.to_any()),
 				detail: page.about.to_owned(),
 				..PaletteRow::new(page.title, |doc, _| show(doc, page))
@@ -46,8 +50,10 @@ impl PaletteSource for Demos {
 /// Builds the shell and opens the page with `id`, else the first.
 pub fn mount(doc: &mut Document, id: &str) {
 	let body = doc.body();
-	let [mut app, mut scrim, mut head, mut logo, mut search, mut nav, mut foot] =
+	let [mut app, mut scrim, mut head, mut logo, mut search, mut library, mut foot] =
 		[NodeId::default(); 7];
+	let mut lists = [NodeId::default(); 2];
+	let [kit, base] = &mut lists;
 	let [mut menu, mut group, mut title, mut view] = [NodeId::default(); 4];
 	ui!(retain doc, body =>
 		<div id="app" class="app" ref={&mut app}>
@@ -61,7 +67,9 @@ pub fn mount(doc: &mut Document, id: &str) {
 					<i:search/>
 					<span>"Search demos"</span>
 				</button>
-				<nav class="side-nav" aria-label="Demos" ref={&mut nav}/>
+				<div class="side-library" role="group" aria-label="Library" ref={&mut library}/>
+				<nav class="side-nav" aria-label="Components" ref={kit}/>
+				<nav class="side-nav" aria-label="Base" ref={base}/>
 				<div class="side-foot" ref={&mut foot}/>
 			</aside>
 			<main class="main">
@@ -106,9 +114,21 @@ pub fn mount(doc: &mut Document, id: &str) {
 		}
 	});
 
+	let tabs = [("library-kit", "Components"), ("library-base", "Base")].map(|(id, name)| {
+		let tab = doc.mount_component::<Toggle>(library, Toggle::default().pressed(false));
+		doc.set_attr(tab, "id", id);
+		doc.append_text(tab, name);
+		tab
+	});
+	doc.on_action::<ToggleChange>(library, move |doc, change| {
+		show_library(doc, change.target == tabs[1]);
+		true
+	});
+
 	let mut rows = Vec::with_capacity(PAGES.len());
 	let mut heading = "";
 	for page in PAGES {
+		let nav = lists[usize::from(page.is_base())];
 		if page.group != heading {
 			heading = page.group;
 			let label = doc.create(brayer::ui::Tag::Div);
@@ -160,6 +180,8 @@ pub fn mount(doc: &mut Document, id: &str) {
 		group,
 		title,
 		rows,
+		lists,
+		tabs,
 		palette,
 		pinned: None,
 		system: Theme::Light,
@@ -167,8 +189,24 @@ pub fn mount(doc: &mut Document, id: &str) {
 	show(doc, pages::find(id).unwrap_or(&PAGES[0]));
 }
 
+/// Hides the sidebar until the bar's button shows it.
+pub fn hide_sidebar(doc: &mut Document) {
+	let app = shell(doc).app;
+	doc.add_class(app, "nav-closed");
+}
+
 fn shell(doc: &Document) -> &Shell {
 	doc.state::<Shell>(doc.body()).expect("the shell is mounted")
+}
+
+/// Lists Base's pages in the sidebar, or the kit's.
+fn show_library(doc: &mut Document, base: bool) {
+	let Shell { lists, tabs, .. } = *shell(doc);
+	for (i, (list, tab)) in lists.into_iter().zip(tabs).enumerate() {
+		let on = i == usize::from(base);
+		doc.set_attr(list, "hidden", !on);
+		doc.patch_component::<Toggle>(tab, Toggle::default().pressed(on));
+	}
 }
 
 /// Replaces the view with `page`; what the last page owned (timers, state)
@@ -179,7 +217,8 @@ fn show(doc: &mut Document, page: &'static Page) {
 	for old in doc.children(view).to_vec() {
 		doc.remove(old);
 	}
-	doc.set_text(group, page.group);
+	show_library(doc, page.is_base());
+	doc.set_text(group, &page.section());
 	doc.set_text(title, page.title);
 	for (id, row) in rows {
 		doc.toggle_class(row, "on", id == page.id);

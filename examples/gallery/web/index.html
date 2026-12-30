@@ -1,7 +1,9 @@
 <!doctype html>
 <!-- The gallery filling the page. `bun run gallery web` puts this file beside
-     pkg/, the module wasm-bindgen writes. The address's #fragment names the
-     page to open: index.html#button. -->
+     pkg/, the module wasm-bindgen writes, and fonts/, which the module fetches
+     for scripts its own fonts lack. The address's #fragment names the
+     page to open, and ?sidebar=closed starts with the sidebar hidden:
+     index.html?sidebar=closed#button. -->
 <html lang="en">
 <head>
 	<meta charset="utf-8">
@@ -46,7 +48,8 @@
 			try {
 				await init();
 				// Held by the page: once collected, the app unmounts.
-				window.gallery = await mount(canvas, [location.hash.slice(1)]);
+				const closed = new URLSearchParams(location.search).get("sidebar") === "closed";
+				window.gallery = await mount(canvas, [location.hash.slice(1), ...(closed ? ["no-sidebar"] : [])]);
 				status.remove();
 				canvas.focus();
 			} catch (err) {

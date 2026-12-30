@@ -8,6 +8,7 @@
 import { $ } from "bun";
 import { cp, mkdir, rm } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
+import subsetFont from "subset-font";
 
 type Package = { name: string; version: string; manifest_path: string };
 
@@ -55,6 +56,44 @@ async function wasmBindgen(): Promise<string> {
 	return join(own, "bin/wasm-bindgen");
 }
 
+/** The characters a double-byte charset encodes, a row per lead byte. */
+function charset(label: string, lastRow: number): string {
+	const decoder = new TextDecoder(label);
+	let text = "";
+	for (let row = 0xa1; row <= lastRow; row++) {
+		for (let cell = 0xa1; cell <= 0xfe; cell++) {
+			const char = decoder.decode(new Uint8Array([row, cell]));
+			if ([...char].length === 1 && char !== "\ufffd") text += char;
+		}
+	}
+	return text;
+}
+
+/**
+ * The fonts src/fonts.rs fetches. The CJK one is cut from 16 MB to the
+ * characters of the Chinese, Japanese and Korean national charsets.
+ */
+async function fonts(to: string) {
+	const cjk = await fetchPinned(
+		"https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+		"2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+	);
+	const arabic = await fetchPinned(
+		"https://raw.githubusercontent.com/google/fonts/1179807583d55291a13604e30b6affd988d08bb4/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf",
+		"67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+	);
+	const chars = charset("gb2312", 0xf7) + charset("euc-jp", 0xf4) + charset("euc-kr", 0xfe);
+	const subset = await subsetFont(Buffer.from(await Bun.file(cjk).bytes()), chars, {
+		targetFormat: "sfnt",
+		// The renderer draws unhinted outlines, and HarfBuzz fails on this many
+		// glyphs with their hints.
+		noHinting: true,
+	});
+	await Bun.write(join(to, "cjk.otf"), subset);
+	await cp(arabic, join(to, "arabic.ttf"));
+	await cp(join(source, "web/fonts-license.txt"), join(to, "LICENSE.txt"));
+}
+
 async function web() {
 	const triple = "wasm32-unknown-unknown";
 	await $`rustup target add ${triple}`.quiet();
@@ -63,6 +102,7 @@ async function web() {
 	await rm(out, { recursive: true, force: true });
 	await $`${bindgen} --target web --no-typescript --out-dir ${join(out, "pkg")} ${join(target, triple, profile, "gallery.wasm")}`;
 	await cp(join(source, "web/index.html"), join(out, "index.html"));
+	await fonts(join(out, "fonts"));
 	console.log(out);
 	if (!run) return;
 	const server = Bun.serve({

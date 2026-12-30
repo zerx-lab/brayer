@@ -1,6 +1,7 @@
 //! The gallery's pages: the stocks app, then one page per component.
 
 mod actions;
+mod base;
 mod data;
 mod feedback;
 mod foundations;
@@ -28,6 +29,22 @@ pub struct Page {
 	pub build: fn(&mut Document, NodeId, &'static Page),
 }
 
+impl Page {
+	/// Whether it shows an unstyled component, listed apart from the kit's.
+	pub fn is_base(&self) -> bool {
+		self.id.starts_with("base-")
+	}
+
+	/// Its heading, with the library it is of where that is not the kit.
+	pub fn section(&self) -> String {
+		if self.is_base() {
+			format!("Base: {}", self.group)
+		} else {
+			self.group.to_owned()
+		}
+	}
+}
+
 /// A page of component demos: `fill` mounts them under the page's head.
 macro_rules! demos {
 	($id:literal, $title:literal, $group:ident, $icon:ident, $about:literal, $fill:path) => {
@@ -47,6 +64,11 @@ macro_rules! demos {
 
 const APPS: &str = "Apps";
 const FOUNDATIONS: &str = "Foundations";
+const CONTROLS: &str = "Controls";
+const FIELDS: &str = "Fields";
+const OVERLAYS: &str = "Overlays";
+const CONTENT: &str = "Content";
+const LAYOUT: &str = "Layout";
 const ACTIONS: &str = "Actions";
 const INPUTS: &str = "Inputs";
 const DATA: &str = "Data";
@@ -66,6 +88,39 @@ pub static PAGES: &[Page] = &[
 	demos!("color", "Color", FOUNDATIONS, Palette, "The theme's color tokens", foundations::color),
 	demos!("type", "Typography", FOUNDATIONS, Type, "Text styles and font families", foundations::typography),
 	demos!("icons", "Icons", FOUNDATIONS, Sparkle, "The built-in icon set", foundations::icons),
+	demos!("base-button", "Button", CONTROLS, Cursor, "Runs an action", base::button),
+	demos!("base-checkbox", "Checkbox", CONTROLS, Check, "On, off or mixed", base::checkbox),
+	demos!("base-radio", "Radio group", CONTROLS, Activity, "One choice of several that all show", base::radio),
+	demos!("base-toggle", "Toggle", CONTROLS, Pen, "A button that stays pressed, alone or in a group", base::toggle),
+	demos!("base-switch", "Switch", CONTROLS, Power, "Turns a setting on or off", base::switch),
+	demos!("base-select", "Select", CONTROLS, ListChecks, "One choice from a list that opens", base::select),
+	demos!("base-combobox", "Combobox", FIELDS, Search, "A choice found by typing", base::combobox),
+	demos!("base-input", "Input", FIELDS, Pen, "Text on one line or several", base::input),
+	demos!("base-number-input", "Number input", FIELDS, Hash, "A number typed or stepped", base::number_input),
+	demos!("base-otp-input", "Code input", FIELDS, Keyboard, "A code of a few digits", base::otp_input),
+	demos!("base-calendar", "Calendar", FIELDS, Calendar, "A day of a month", base::calendar),
+	demos!("base-date-picker", "Date picker", FIELDS, Calendar, "A calendar that opens from a button", base::date_picker),
+	demos!("base-time-field", "Time field", FIELDS, Hash, "A time of day, part by part", base::time_field),
+	demos!("base-color-picker", "Color picker", FIELDS, Palette, "A color by area, hue or code", base::color_picker),
+	demos!("base-slider", "Slider", FIELDS, Columns, "A number picked by dragging", base::slider),
+	demos!("base-editor", "Editor", FIELDS, Braces, "Source code, behind the cargo feature editor", base::editor),
+	demos!("base-toast", "Toast", OVERLAYS, Message, "Messages that leave by themselves", base::toast),
+	demos!("base-dialog", "Dialog", OVERLAYS, Message, "Holds the page until it closes: dialog, alert, sheet", base::dialog),
+	demos!("base-popover", "Popover", OVERLAYS, MessageAlert, "Content anchored to its trigger", base::popover),
+	demos!("base-tooltip", "Tooltip", OVERLAYS, Note, "A few words about a control", base::tooltip),
+	demos!("base-hover-card", "Hover card", OVERLAYS, Inbox, "A preview of where something leads", base::hover_card),
+	demos!("base-accordion", "Accordion", CONTENT, ListChecks, "Sections that open one at a time or together", base::accordion),
+	demos!("base-collapsible", "Collapsible", CONTENT, Chev, "Content that opens under its heading", base::collapsible),
+	demos!("base-tabs", "Tabs", CONTENT, Columns, "Panels that take turns", base::tabs),
+	demos!("base-pagination", "Pagination", CONTENT, Hash, "Steps through numbered pages", base::pagination),
+	demos!("base-link", "Link", CONTENT, Cursor, "Leads where the app decides", base::link),
+	demos!("base-avatar", "Avatar", CONTENT, Palette, "A picture, or initials without one", base::avatar),
+	demos!("base-table", "Table", CONTENT, Columns, "Rows under headers that sort", base::table),
+	demos!("base-tree", "Tree", CONTENT, ListChecks, "Items within items", base::tree),
+	demos!("base-progress", "Progress", CONTENT, Activity, "How far along something is", base::progress),
+	demos!("base-resizable", "Resizable", LAYOUT, Columns, "Panels that share their room", base::resizable),
+	demos!("base-grid-layout", "Grid layout", LAYOUT, Columns, "Tiles dragged and resized into place", base::grid_layout),
+	demos!("base-nav-stack", "Nav stack", LAYOUT, Chev, "Pages over pages, with a way back", base::nav_stack),
 	demos!("button", "Button", ACTIONS, Cursor, "Runs an action", actions::button),
 	demos!("menu", "Menu", ACTIONS, PageMenu, "Actions under a button or a menu bar", actions::menu),
 	demos!("toolbar", "Toolbar", ACTIONS, DockUp, "A title with its actions", actions::toolbar),
@@ -107,11 +162,15 @@ pub fn find(id: &str) -> Option<&'static Page> {
 
 /// Mounts a demo page's head; returns the page.
 fn article(doc: &mut Document, view: NodeId, page: &Page) -> NodeId {
-	ui!(retain doc, view =>
+	let root = ui!(retain doc, view =>
 		<article class="demos">
 			<header class="demos-head"><h1>{page.title}</h1><p>{page.about}</p></header>
 		</article>
-	)
+	);
+	if page.is_base() {
+		doc.add_class(root, "unstyled");
+	}
+	root
 }
 
 /// Appends a titled demo to `page`; returns the box its components go in.

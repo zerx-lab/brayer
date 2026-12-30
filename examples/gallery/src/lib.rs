@@ -1,9 +1,13 @@
-//! The Brayer gallery: a live stocks app and every StencilKit component, the
-//! same code on macOS, Windows, Linux, the web, iOS and Android.
+//! The Brayer gallery: a live stocks app, Brayer's unstyled components and
+//! every StencilKit component, the same code on macOS, Windows, Linux, the web,
+//! iOS and Android.
 //!
-//! The first argument names the page to open (`gallery button`); the web page
-//! passes its address's `#fragment`.
+//! The first argument names the page to open (`gallery button`), and
+//! `no-sidebar` after it starts with the sidebar hidden. The web page passes
+//! its address's `#fragment`, and `no-sidebar` for `?sidebar=closed`.
 
+#[cfg(target_arch = "wasm32")]
+mod fonts;
 mod pages;
 mod shell;
 mod stocks;
@@ -15,7 +19,9 @@ use brayer::{
 };
 
 pub struct Gallery {
-	doc: Document,
+	doc:   Document,
+	#[cfg(target_arch = "wasm32")]
+	fonts: fonts::Fonts,
 }
 
 impl Doc for Gallery {
@@ -26,6 +32,16 @@ impl Doc for Gallery {
 	fn preferences(&mut self, system: Preferences) -> Preferences {
 		shell::follow_system(&mut self.doc, system.dark);
 		system
+	}
+
+	#[cfg(target_arch = "wasm32")]
+	fn waker(&mut self, wake: brayer::window::Wake) {
+		self.fonts.set_wake(wake);
+	}
+
+	#[cfg(target_arch = "wasm32")]
+	fn refresh(&mut self) {
+		self.fonts.land(&mut self.doc);
 	}
 }
 
@@ -53,9 +69,17 @@ pub fn boot(args: &[String], _mode: Mode) -> Result<Gallery, String> {
 	let mut doc = <Gallery as App>::new_ui();
 	kit::install(&mut doc, &[&theme::GEIST]);
 	doc.add_style(sheet!("gallery.css"));
+	doc.add_style(sheet!("base.css"));
 	let page = args.first().map_or("", String::as_str);
 	shell::mount(&mut doc, page);
-	Ok(Gallery { doc })
+	if args.get(1).is_some_and(|arg| arg == "no-sidebar") {
+		shell::hide_sidebar(&mut doc);
+	}
+	Ok(Gallery {
+		#[cfg(target_arch = "wasm32")]
+		fonts: fonts::Fonts::install(&mut doc),
+		doc,
+	})
 }
 
 /// The entry point `NativeActivity` calls on a thread of its own.
@@ -78,7 +102,12 @@ mod tests {
 	use super::*;
 
 	fn open(page: &str, width: f32) -> Session<Gallery> {
-		let mut session = Session::<Gallery>::new(vec![page.to_owned()]).expect("a GPU");
+		open_with(&[page], width)
+	}
+
+	fn open_with(args: &[&str], width: f32) -> Session<Gallery> {
+		let args = args.iter().map(|&arg| arg.to_owned()).collect();
+		let mut session = Session::<Gallery>::new(args).expect("a GPU");
 		let viewport = Viewport { width, height: 900.0, scale: 1.0 };
 		session
 			.open("gallery", PathBuf::new(), viewport, false, "")
@@ -102,12 +131,32 @@ mod tests {
 	fn every_page_opens_from_the_sidebar() {
 		let mut session = open("", 1440.0);
 		for page in pages::PAGES {
-			run(&mut session, &[&format!("click \"#nav-{}\"", page.id), "wait 50"]);
+			let library = if page.is_base() { "base" } else { "kit" };
+			run(&mut session, &[
+				&format!("click \"#library-{library}\""),
+				"wait 50",
+				&format!("click \"#nav-{}\"", page.id),
+				"wait 50",
+			]);
 			assert_eq!(text(&mut session, "crumb-page"), page.title);
 			let doc = session.app().ui();
 			let view = doc.get_element_by_id("view").expect("view");
 			assert_eq!(doc.children(view).len(), 1, "{} replaces the last page", page.id);
 		}
+	}
+
+	#[test]
+	fn a_preview_starts_without_the_sidebar_and_can_show_it() {
+		let mut session = open_with(&["base-select", "no-sidebar"], 914.0);
+		let hidden = |session: &mut Session<Gallery>| {
+			let doc = session.app().ui();
+			let app = doc.get_element_by_id("app").expect("app");
+			doc.has_class(app, "nav-closed")
+		};
+		assert_eq!(text(&mut session, "crumb-page"), "Select");
+		assert!(hidden(&mut session));
+		run(&mut session, &["click \"#menu\"", "wait 50"]);
+		assert!(!hidden(&mut session));
 	}
 
 	#[test]

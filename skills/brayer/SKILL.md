@@ -3,12 +3,12 @@ name: brayer
 description: Build native Rust apps with Brayer, the UI framework with a DOM, CSS and a GPU renderer. Covers the ui! macro, components, the supported CSS, themes, headless screenshots and tests, and builds for desktop, web and mobile. Use when writing, reviewing, styling, testing or debugging code in a project whose Cargo.toml depends on brayer, or when starting one.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Brayer
 
-This skill describes Brayer v0.1.1. Compare that with the `tag` in the project's `Cargo.toml` before you rely on it.
+This skill describes Brayer v0.1.2. Compare that with the `tag` in the project's `Cargo.toml` before you rely on it.
 
 Everything you need is in `references/`. Read what the task calls for:
 

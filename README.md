@@ -32,7 +32,7 @@ You need [rustup](https://rustup.rs). There is no need to clone this repository;
 
 ```toml
 [dependencies]
-brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.1" }
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.2" }
 ```
 
 Then copy that version's [`rust-toolchain.toml`](https://github.com/zerx-lab/brayer/blob/release/rust-toolchain.toml) and [`.cargo/config.toml`](https://github.com/zerx-lab/brayer/blob/release/.cargo/config.toml) to the same paths in your project. The right nightly installs itself. To update, change `tag`; [Releases](https://github.com/zerx-lab/brayer/releases) lists what changed in each version.

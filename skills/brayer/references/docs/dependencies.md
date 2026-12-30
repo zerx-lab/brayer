@@ -10,7 +10,7 @@ Brayer is not on crates.io yet, so projects refer to it by its Git address and n
 
 ```toml
 [dependencies]
-brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.1" }
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.2" }
 
 [profile.dev]
 opt-level = 1

@@ -35,7 +35,7 @@ async function replace(path: string, pattern: RegExp, text: string) {
 
 try {
 	await replace("Cargo.toml", /^version = ".*"$/m, `version = "${version}"`);
-	await replace("README.md", /tag = "v[^"]*"/, `tag = "${tag}"`);
+	for (const readme of ["README.md", "README.zh-CN.md"]) await replace(readme, /tag = "v[^"]*"/, `tag = "${tag}"`);
 	await $`cargo update --workspace --offline`.quiet();
 	await $`cargo test --locked -p hello -p brayer-base -p brayer`;
 	await $`bun run build`.cwd(`${ROOT}/website`).quiet();

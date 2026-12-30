@@ -62,6 +62,7 @@ mod nav;
 mod overlay;
 mod pagination;
 mod popover;
+mod popup;
 mod progress;
 mod radio;
 mod resizable;
@@ -106,6 +107,7 @@ pub use self::{
 	nav::{NavStack, NavStackChange, NavStackState},
 	pagination::{Pagination, PaginationChange, PaginationState},
 	popover::{Align, Popover, PopoverChange, PopoverState},
+	popup::{Popup, PopupDismiss, PopupState},
 	progress::Progress,
 	radio::{Radio, RadioGroup, RadioGroupChange, RadioGroupState, RadioState},
 	resizable::{Resizable, ResizableChange, ResizablePanel, ResizableState},

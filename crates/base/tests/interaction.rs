@@ -8,12 +8,12 @@ use brayer_base::{
 	ColorPicker, ColorPickerChange, Combobox, ComboboxChange, Date, DatePicker, DatePickerChange,
 	Dialog, DialogChange, DialogKind, GridArea, GridLayout, GridLayoutChange, HoverCard, Input,
 	InputChange, Link, LinkOpen, NavStack, NavStackChange, NumberInput, NumberInputChange, OtpInput,
-	OtpInputChange, Pagination, PaginationChange, Popover, PopoverChange, Progress, Radio,
-	RadioGroup, RadioGroupChange, Resizable, ResizableChange, ResizablePanel, Select, SelectChange,
-	SelectOption, Slider, SliderChange, Switch, SwitchChange, Tab, TabList, TabPanel, Table,
-	TableColumn, TableSort, TableSortChange, Tabs, TabsChange, Time, TimeField, TimeFieldChange,
-	Toast, ToastAction, Toasts, Toggle, ToggleChange, ToggleGroup, ToggleGroupChange, Tooltip, Tree,
-	TreeChange, TreeItem,
+	OtpInputChange, Pagination, PaginationChange, Popover, PopoverChange, Popup, PopupDismiss,
+	Progress, Radio, RadioGroup, RadioGroupChange, Resizable, ResizableChange, ResizablePanel,
+	Select, SelectChange, SelectOption, Slider, SliderChange, Switch, SwitchChange, Tab, TabList,
+	TabPanel, Table, TableColumn, TableSort, TableSortChange, Tabs, TabsChange, Time, TimeField,
+	TimeFieldChange, Toast, ToastAction, Toasts, Toggle, ToggleChange, ToggleGroup,
+	ToggleGroupChange, Tooltip, Tree, TreeChange, TreeItem,
 };
 use stencil_ui::{
 	Document, EditCommand, EventKind, InputEvent, Key, Modifiers, NodeId, Physical, Pointer,
@@ -648,6 +648,76 @@ fn a_popover_reopened_while_leaving_stays() {
 	page.press(Key::Escape);
 	page.wait(300.0);
 	assert!(page.doc.attr(popover, "hidden").is_some());
+}
+
+/// Two buttons and a closed popup beside the first.
+fn popup(page: &mut Page) -> ([NodeId; 2], NodeId) {
+	let body = page.doc.body();
+	let anchors =
+		[(); 2].map(|()| page.doc.mount_component::<Button>(body, Button::default()));
+	let popup = page
+		.doc
+		.mount_component::<Popup>(body, Popup::default().anchor(anchors[0]));
+	page
+		.doc
+		.set_style(popup, "display: flex; width: 200px; height: 100px");
+	page.settle();
+	(anchors, popup)
+}
+
+#[test]
+fn a_popup_leaves_focus_and_closing_to_the_app() {
+	let mut page = Page::new();
+	let log = page.log::<PopupDismiss>();
+	let ([anchor, _], popup) = popup(&mut page);
+	assert_eq!(page.doc.rect_now(popup).raw().h, 0.0, "hidden, whatever its display");
+
+	page.focus(anchor);
+	let props = Popup::default().anchor(anchor);
+	page
+		.doc
+		.patch_component::<Popup>(popup, props.clone().open(true));
+	page.settle();
+	assert_eq!(page.state(popup), "open");
+	assert_eq!(page.attr(popup, "data-side").as_deref(), Some("below"));
+	assert_eq!(page.doc.focused(), Some(anchor));
+
+	page.click(popup);
+	page.click(anchor);
+	assert!(log.borrow().is_empty(), "neither is outside");
+	page.press(Key::Escape);
+	page.click_at(700.0, 500.0);
+	assert_eq!(*log.borrow(), [
+		PopupDismiss { target: popup, outside: false },
+		PopupDismiss { target: popup, outside: true },
+	]);
+	assert!(Popup::is_open(&page.doc, popup), "only the app closes it");
+	assert!(page.doc.attr(popup, "hidden").is_none());
+
+	page.doc.patch_component::<Popup>(popup, props);
+	page.settle();
+	assert_eq!(page.state(popup), "closed");
+	assert!(page.doc.attr(popup, "hidden").is_some());
+}
+
+#[test]
+fn an_open_popup_moves_to_a_new_anchor() {
+	let mut page = Page::new();
+	let log = page.log::<PopupDismiss>();
+	let ([first, second], popup) = popup(&mut page);
+	page.doc.set_style(second, "position: fixed; left: 400px; top: 300px");
+	for anchor in [first, second] {
+		page
+			.doc
+			.patch_component::<Popup>(popup, Popup::default().anchor(anchor).open(true));
+		page.settle();
+		let (at, surface) = (page.doc.rect_now(anchor).raw(), page.doc.rect_now(popup).raw());
+		assert_eq!((surface.x.max(8.0), surface.y), (at.x.max(8.0), at.y + at.h + 4.0));
+	}
+	page.click(second);
+	assert!(log.borrow().is_empty(), "the new anchor is not outside");
+	page.click(first);
+	assert_eq!(log.borrow().len(), 1, "the old one is");
 }
 
 /// A trigger, its dialog and two buttons in it, with a button behind.

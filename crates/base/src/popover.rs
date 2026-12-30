@@ -9,7 +9,8 @@ use stencil_ui::{
 
 use crate::overlay;
 
-/// How a [`Popover`] lines up along its trigger's side.
+/// How a [`Popover`] or a [`Popup`](crate::Popup) lines up along the side of
+/// what it is anchored to, its trigger here.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Align {
 	/// Its start edge on the trigger's; a tall one shrinks to the room.
@@ -17,6 +18,15 @@ pub enum Align {
 	Start,
 	/// Centered on the trigger.
 	Center,
+}
+
+impl Align {
+	pub(crate) const fn sizing(self) -> AnchorSizing {
+		match self {
+			Self::Start => AnchorSizing::Fit,
+			Self::Center => AnchorSizing::Centered(Overflow::Prefer),
+		}
+	}
 }
 
 /// `<div role="dialog">` holding the caller's children, opened and closed by
@@ -99,11 +109,7 @@ impl Popover {
 			gap:    self.gap,
 			margin: self.margin,
 		};
-		let sizing = match self.align {
-			Align::Start => AnchorSizing::Fit,
-			Align::Center => AnchorSizing::Centered(Overflow::Prefer),
-		};
-		(placement, sizing)
+		(placement, self.align.sizing())
 	}
 }
 

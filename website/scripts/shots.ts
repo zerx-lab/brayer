@@ -23,6 +23,9 @@ const work = await mkdtemp(join(tmpdir(), "brayer-shots-"));
  */
 const use: Record<string, string> = {
 	"base-dialog": 'click "#view .stage button"',
+	"base-alert-dialog": 'click "#view .stage button"',
+	"base-sheet": 'click "#view .stage button"',
+	"base-popup": 'click "#view .stage button"',
 	"base-hover-card": 'hover "#view .stage a"\nwait 700',
 	"base-tooltip": 'hover "#view .stage button"\nwait 600',
 	"base-popover": 'click "#view .stage button"',

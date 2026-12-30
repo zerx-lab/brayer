@@ -20,7 +20,7 @@ export interface PageSource {
 	file: string;
 	/** Line of the page's function, counted from 1. */
 	line: number;
-	/** The page's function after the file's items it uses. */
+	/** The page's function after the file's private items it uses. */
 	code: string;
 	/** Titles of the page's demos. */
 	demos: string[];
@@ -77,10 +77,12 @@ function pageSource(module: string, name: string): PageSource {
 	const page = items.find(item => item.name === name);
 	if (!page) throw new Error(`${module}.rs has no function ${name}`);
 
+	// Public functions are pages, which share names with other pages' variables.
+	const helpers = items.filter(item => !/^pub fn /m.test(item.text));
 	const used = new Set<Item>([page]);
 	for (const item of used) {
 		const names = item.text.replace(/\/\/.*|"(?:\\.|[^"\\])*"/g, "");
-		for (const other of items) {
+		for (const other of helpers) {
 			if (new RegExp(`\\b${other.name}\\b`).test(names)) used.add(other);
 		}
 	}
@@ -98,7 +100,8 @@ function pageSource(module: string, name: string): PageSource {
 		code,
 		demos: [...page.text.matchAll(/\bdemo\(\s*doc,\s*page,\s*"([^"]+)"/g)].map(match => match[1] as string),
 		library,
-		types: imported.filter(type => new RegExp(`\\b${type}\\b`).test(code)),
+		// Not another type's variant, such as `Tag::Input`.
+		types: imported.filter(type => new RegExp(`(?<!::)\\b${type}\\b`).test(code)),
 	};
 }
 

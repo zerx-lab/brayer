@@ -20,7 +20,7 @@ cd my-app
 
 ```toml
 [dependencies]
-brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.0" }
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.1" }
 
 [profile.dev]
 opt-level = 1

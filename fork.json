@@ -1,0 +1,39 @@
+{
+	"upstream": {
+		"url": "https://github.com/stencil-hq/tern",
+		"branch": "main"
+	},
+	"fork": {
+		"url": "https://github.com/zerx-lab/tern",
+		"path": "../tern"
+	},
+	"ignoredPaths": [
+		"app/tern/CHANGELOG.md"
+	],
+	"topics": [
+		{
+			"branch": "fix/inline-containing-block",
+			"pr": 1632
+		},
+		{
+			"branch": "perf/first-frame",
+			"pr": 1822
+		},
+		{
+			"branch": "perf/keep-shaders-macos",
+			"pr": 1829
+		},
+		{
+			"branch": "perf/idle-frame-memory",
+			"pr": 1823
+		},
+		{
+			"branch": "perf/frame-target-size",
+			"pr": 1824
+		},
+		{
+			"branch": "perf/keep-translated-msl",
+			"pr": 1828
+		}
+	]
+}

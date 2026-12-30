@@ -1,0 +1,12 @@
+{
+	"name": "brayer-tools",
+	"private": true,
+	"scripts": {
+		"sync": "bun tools/sync.ts",
+		"test": "bun test tools"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.5.0",
+		"typescript": "^7.1.2"
+	}
+}
